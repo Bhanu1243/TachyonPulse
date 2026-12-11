@@ -1,0 +1,27 @@
+from fastapi import FastAPI
+from async_profiler import profile_async
+from profiler import profile_function
+import asyncio
+app = FastAPI(
+    title="TachyonPulse",
+    description="Async and Thread Profiler",
+    version="1.0.0"
+)
+
+@app.get("/")
+def home():
+    return {
+        "project": "TachyonPulse",
+        "message": "Profiler is running!",
+        "status": "Success"
+    }
+from profiler import profile_function
+@app.get("/profile")
+def run_profile():
+    return {"message": "Profiler connected successfully!"}
+@app.get("/async-profile")
+@profile_async
+async def run_async_profile():
+     return {
+        "message": "Async Profiler connected successfully!"
+    }
