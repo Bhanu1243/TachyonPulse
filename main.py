@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from app.simulator import router
 from async_profiler import profile_async
 from profiler import profile_function
 import asyncio
@@ -7,7 +8,7 @@ app = FastAPI(
     description="Async and Thread Profiler",
     version="1.0.0"
 )
-
+app.include_router(router)
 @app.get("/")
 def home():
     return {
@@ -15,7 +16,6 @@ def home():
         "message": "Profiler is running!",
         "status": "Success"
     }
-from profiler import profile_function
 @app.get("/profile")
 def run_profile():
     return {"message": "Profiler connected successfully!"}
