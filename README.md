@@ -88,3 +88,21 @@ Implemented CPU and Memory Monitoring for the TachyonPulse project.
 - Memory Usage: 73.9%
 
 **Status:** Completed and tested successfully.
+## Daily Progress – 17 December 2026
+
+### CPU and Memory Monitoring Implementation
+
+Today, I successfully implemented CPU and Memory Monitoring in TachyonPulse.
+
+- Created a separate `monitor.py` module.
+- Used the Python `psutil` library.
+- Implemented CPU usage monitoring.
+- Implemented RAM usage monitoring.
+- Collected total, used, and available memory.
+- Integrated monitoring with the FastAPI application.
+- Added the `/monitor` REST API endpoint.
+- Tested the endpoint successfully using a browser.
+- Verified CPU and memory metrics in JSON format.
+- Updated the project documentation.
+
+**Status:** CPU and Memory Monitoring completed and tested successfully.
