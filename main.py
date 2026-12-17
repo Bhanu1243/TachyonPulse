@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from app.simulator import router
 from async_profiler import profile_async
 from profiler import profile_function
+from monitor import get_system_metrics
 import asyncio
 app = FastAPI(
     title="TachyonPulse",
@@ -24,4 +25,7 @@ def run_profile():
 async def run_async_profile():
      return {
         "message": "Async Profiler connected successfully!"
-    }
+    }  
+@app.get("/monitor")
+def monitor():
+    return get_system_metrics()
