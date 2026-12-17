@@ -106,3 +106,26 @@ Today, I successfully implemented CPU and Memory Monitoring in TachyonPulse.
 - Updated the project documentation.
 
 **Status:** CPU and Memory Monitoring completed and tested successfully.
+## Daily Progress – 17 December 2026
+
+### Thread Monitoring
+- Created `thread_monitor.py`.
+- Implemented active thread count monitoring.
+- Collected thread name, ID, status, and daemon information.
+- Integrated thread monitoring with FastAPI.
+- Added and tested the `/threads` API endpoint.
+
+### Process Monitoring
+- Created `process_monitor.py` using psutil.
+- Implemented process ID and process name monitoring.
+- Collected CPU usage and memory consumption.
+- Added thread count and process status information.
+- Integrated process monitoring with FastAPI.
+- Added and tested the `/process` API endpoint.
+
+### Testing
+- Successfully tested both APIs in the browser.
+- Verified JSON responses.
+- Updated project source code.
+
+**Status:** Thread and Process Monitoring completed and tested successfully.
