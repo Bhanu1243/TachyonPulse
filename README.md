@@ -61,4 +61,30 @@ Created a CLI interface for running profiling functionality.
 Clone the repository:
 
 ```bash
-git clone https://github.com/Bhanu1243/TachyonPulse.git
+## Daily Progress – 17 December 2026
+
+### CPU and Memory Monitoring
+
+Implemented CPU and Memory Monitoring for the TachyonPulse project.
+
+**Completed Tasks:**
+- Created `monitor.py` using the `psutil` Python library.
+- Implemented CPU usage monitoring.
+- Implemented total, used, and available memory monitoring.
+- Implemented memory usage percentage.
+- Integrated `monitor.py` with the FastAPI application.
+- Added the `/monitor` API endpoint.
+- Successfully tested the endpoint using a web browser.
+- Pushed the changes to the GitHub `main` branch.
+
+**API Endpoint:**
+`http://127.0.0.1:8000/monitor`
+
+**Sample Output:**
+- CPU Usage: 19.6%
+- Total Memory: 15.69 GB
+- Used Memory: 11.60 GB
+- Available Memory: 4.09 GB
+- Memory Usage: 73.9%
+
+**Status:** Completed and tested successfully.
