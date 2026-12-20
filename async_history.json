@@ -1,0 +1,20 @@
+[
+    {
+        "Task Name": "Task 1",
+        "Status": "Completed",
+        "Execution Time": 2.009,
+        "Timestamp": "2026-12-20 12:03:45"
+    },
+    {
+        "Task Name": "Task 2",
+        "Status": "Completed",
+        "Execution Time": 3.001,
+        "Timestamp": "2026-12-20 12:03:45"
+    },
+    {
+        "Task Name": "Task 3",
+        "Status": "Completed",
+        "Execution Time": 1.003,
+        "Timestamp": "2026-12-20 12:03:45"
+    }
+]

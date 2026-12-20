@@ -1,14 +1,21 @@
 
-
 import streamlit as st
 import pandas as pd
 import time
 import re
+import asyncio
 from datetime import datetime
 
 from monitor import get_system_metrics
 from process_monitor import get_process_metrics
 from thread_monitor import get_thread_metrics
+
+from async_monitor import (
+    run_async_monitor,
+    save_history,
+    load_history,
+    clear_history
+)
 
 
 # ==========================================
@@ -53,6 +60,26 @@ footer {
 
 
 # ==========================================
+# SESSION STATE INITIALIZATION
+# ==========================================
+
+if "performance_history" not in st.session_state:
+    st.session_state.performance_history = []
+
+if "max_cpu" not in st.session_state:
+    st.session_state.max_cpu = 0.0
+
+if "max_memory" not in st.session_state:
+    st.session_state.max_memory = 0.0
+
+if "max_threads" not in st.session_state:
+    st.session_state.max_threads = 0
+
+if "monitor_start_time" not in st.session_state:
+    st.session_state.monitor_start_time = time.time()
+
+
+# ==========================================
 # HEADER
 # ==========================================
 
@@ -80,6 +107,7 @@ page = st.sidebar.radio(
         "System Metrics",
         "Process Monitor",
         "Thread Monitor",
+        "Async Task Monitor",
         "About Project"
     ]
 )
@@ -94,7 +122,7 @@ auto_refresh = st.sidebar.checkbox(
 )
 
 refresh_interval = st.sidebar.selectbox(
-    "Refresh Interval",
+    "Refresh Interval (seconds)",
     [5, 10, 15, 30, 60],
     index=1
 )
@@ -103,7 +131,7 @@ st.sidebar.markdown("---")
 
 st.sidebar.success("Monitoring System Active")
 
-st.sidebar.caption("TachyonPulse v2.0")
+st.sidebar.caption("TachyonPulse v2.2")
 
 
 # ==========================================
@@ -198,30 +226,6 @@ thread_value = extract_number(
 
 
 # ==========================================
-# SESSION HISTORY INITIALIZATION
-# ==========================================
-
-if "performance_history" not in st.session_state:
-
-    st.session_state.performance_history = []
-
-
-if "max_cpu" not in st.session_state:
-
-    st.session_state.max_cpu = 0.0
-
-
-if "max_memory" not in st.session_state:
-
-    st.session_state.max_memory = 0.0
-
-
-if "max_threads" not in st.session_state:
-
-    st.session_state.max_threads = 0
-
-
-# ==========================================
 # COLLECT PERFORMANCE DATA
 # ==========================================
 
@@ -245,21 +249,15 @@ if (
 
     })
 
-    # Maximum CPU
-
     st.session_state.max_cpu = max(
         st.session_state.max_cpu,
         cpu_value
     )
 
-    # Maximum Memory
-
     st.session_state.max_memory = max(
         st.session_state.max_memory,
         memory_value
     )
-
-    # Maximum Threads
 
     st.session_state.max_threads = max(
         st.session_state.max_threads,
@@ -275,6 +273,23 @@ st.session_state.performance_history = (
 
 
 # ==========================================
+# MONITORING DURATION
+# ==========================================
+
+elapsed = int(
+    time.time() - st.session_state.monitor_start_time
+)
+
+hours, remainder = divmod(elapsed, 3600)
+
+minutes, seconds = divmod(remainder, 60)
+
+monitoring_duration = (
+    f"{hours:02d}:{minutes:02d}:{seconds:02d}"
+)
+
+
+# ==========================================
 # OVERVIEW PAGE
 # ==========================================
 
@@ -284,7 +299,27 @@ if page == "Overview":
 
     st.success("TachyonPulse is Running")
 
-    # Main Metrics
+    # Monitoring information
+
+    duration_col, reading_col = st.columns(2)
+
+    with duration_col:
+
+        st.metric(
+            "⏱ Monitoring Duration",
+            monitoring_duration
+        )
+
+    with reading_col:
+
+        st.metric(
+            "📊 Total Performance Readings",
+            len(st.session_state.performance_history)
+        )
+
+    st.markdown("---")
+
+    # Main metrics
 
     col1, col2, col3 = st.columns(3)
 
@@ -311,10 +346,7 @@ if page == "Overview":
 
     st.markdown("---")
 
-
-    # ======================================
-    # LIVE PERFORMANCE GRAPHS
-    # ======================================
+    # Performance graphs
 
     st.header("📈 Live Performance Graphs")
 
@@ -361,17 +393,31 @@ if page == "Overview":
             f"Total readings collected: {len(history_df)}"
         )
 
+        # CSV export
+
+        st.markdown("---")
+
+        st.subheader("📥 Export Performance Report")
+
+        csv_data = history_df.to_csv(
+            index=False
+        )
+
+        st.download_button(
+            label="Download Performance Report (CSV)",
+            data=csv_data,
+            file_name="tachyonpulse_performance.csv",
+            mime="text/csv",
+            use_container_width=True
+        )
+
     else:
 
         st.info("Waiting for performance readings...")
 
-
     st.markdown("---")
 
-
-    # ======================================
-    # ADVANCED PERFORMANCE ANALYSIS
-    # ======================================
+    # Advanced performance analysis
 
     st.header("🚀 Advanced Performance Analysis")
 
@@ -400,10 +446,7 @@ if page == "Overview":
 
     st.markdown("---")
 
-
-    # ======================================
-    # SYSTEM INFORMATION
-    # ======================================
+    # System information
 
     st.header("🖥️ System Information")
 
@@ -412,15 +455,12 @@ if page == "Overview":
     with col4:
 
         st.subheader("System Metrics")
-
         st.json(system)
 
     with col5:
 
         st.subheader("Process Details")
-
         st.json(process)
-
 
     st.markdown("---")
 
@@ -443,15 +483,21 @@ elif page == "System Metrics":
 
     st.subheader("System Resource Information")
 
-    st.metric(
-        "System CPU",
-        system.get("CPU Usage", "N/A")
-    )
+    col1, col2 = st.columns(2)
 
-    st.metric(
-        "System Memory",
-        system.get("Memory Usage", "N/A")
-    )
+    with col1:
+
+        st.metric(
+            "System CPU",
+            system.get("CPU Usage", "N/A")
+        )
+
+    with col2:
+
+        st.metric(
+            "System Memory",
+            system.get("Memory Usage", "N/A")
+        )
 
 
 # ==========================================
@@ -522,6 +568,126 @@ elif page == "Thread Monitor":
 
 
 # ==========================================
+# ASYNC TASK MONITOR PAGE
+# ==========================================
+
+elif page == "Async Task Monitor":
+
+    st.header("🚀 Async Task Monitoring")
+
+    st.write(
+        "Monitor asynchronous task execution, "
+        "completion status and execution time."
+    )
+
+    st.markdown("---")
+
+    if st.button(
+        "▶ Run New Async Tasks",
+        use_container_width=True
+    ):
+
+        try:
+
+            with st.spinner("Executing asynchronous tasks..."):
+
+                results = asyncio.run(
+                    run_async_monitor()
+                )
+
+                save_history(results)
+
+            st.success(
+                "Async tasks completed and saved successfully!"
+            )
+
+        except Exception as error:
+
+            st.error(f"Async monitoring error: {error}")
+
+    history = load_history()
+
+    st.markdown("---")
+
+    st.subheader("📊 Async Performance Statistics")
+
+    if history:
+
+        total = len(history)
+
+        completed = sum(
+            task.get("Status") == "Completed"
+            for task in history
+        )
+
+        failed = sum(
+            task.get("Status") == "Failed"
+            for task in history
+        )
+
+        pending = total - completed - failed
+
+        col1, col2, col3, col4 = st.columns(4)
+
+        col1.metric("Total Tasks", total)
+
+        col2.metric("Completed", completed)
+
+        col3.metric("Pending", pending)
+
+        col4.metric("Failed", failed)
+
+        st.markdown("---")
+
+        st.subheader("📈 Task Execution Time")
+
+        df = pd.DataFrame(history)
+
+        if "Execution Time" in df.columns:
+
+            df["Execution Time"] = pd.to_numeric(
+                df["Execution Time"],
+                errors="coerce"
+            )
+
+            df["Task Label"] = [
+                f"{task.get('Task Name', 'Task')} #{i + 1}"
+                for i, task in enumerate(history)
+            ]
+
+            st.bar_chart(
+                df.set_index("Task Label")["Execution Time"]
+            )
+
+        st.markdown("---")
+
+        st.subheader("📋 Complete Task History")
+
+        st.dataframe(
+            df,
+            use_container_width=True
+        )
+
+        if st.button(
+            "🗑 Clear Task History",
+            use_container_width=True
+        ):
+
+            clear_history()
+
+            st.success("Task history cleared!")
+
+            st.rerun()
+
+    else:
+
+        st.info(
+            "No async task history available. "
+            "Click Run New Async Tasks to begin."
+        )
+
+
+# ==========================================
 # ABOUT PROJECT PAGE
 # ==========================================
 
@@ -539,11 +705,16 @@ elif page == "About Project":
     - Memory monitoring
     - Process monitoring
     - Thread monitoring
-    - Live CPU graphs
-    - Live memory graphs
+    - CPU performance graphs
+    - Memory performance graphs
     - Thread history graphs
     - Maximum performance tracking
-    - Async performance analysis
+    - Monitoring duration
+    - Performance readings counter
+    - CSV performance report export
+    - Async task monitoring
+    - Async execution history
+    - Async performance graphs
 
     Technology Stack:
 
@@ -552,6 +723,7 @@ elif page == "About Project":
     - FastAPI
     - psutil
     - Pandas
+    - asyncio
     - Git and GitHub
     """)
 
@@ -577,7 +749,7 @@ st.caption(
 
 
 # ==========================================
-# REFRESH BUTTON
+# MANUAL REFRESH
 # ==========================================
 
 if st.button("🔄 Refresh Metrics"):
