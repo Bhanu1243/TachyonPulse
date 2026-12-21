@@ -4,6 +4,7 @@ import pandas as pd
 import time
 import re
 import asyncio
+from pathlib import Path
 from datetime import datetime
 
 from monitor import get_system_metrics
@@ -16,6 +17,8 @@ from async_monitor import (
     load_history,
     clear_history
 )
+
+from execution_profiler import profile_program
 
 
 # ==========================================
@@ -60,23 +63,22 @@ footer {
 
 
 # ==========================================
-# SESSION STATE INITIALIZATION
+# SESSION STATE
 # ==========================================
 
-if "performance_history" not in st.session_state:
-    st.session_state.performance_history = []
+defaults = {
+    "performance_history": [],
+    "execution_history": [],
+    "last_execution": None,
+    "max_cpu": 0.0,
+    "max_memory": 0.0,
+    "max_threads": 0,
+    "monitor_start_time": time.time()
+}
 
-if "max_cpu" not in st.session_state:
-    st.session_state.max_cpu = 0.0
-
-if "max_memory" not in st.session_state:
-    st.session_state.max_memory = 0.0
-
-if "max_threads" not in st.session_state:
-    st.session_state.max_threads = 0
-
-if "monitor_start_time" not in st.session_state:
-    st.session_state.monitor_start_time = time.time()
+for key, value in defaults.items():
+    if key not in st.session_state:
+        st.session_state[key] = value
 
 
 # ==========================================
@@ -89,7 +91,9 @@ st.subheader(
     "Zero-Overhead Production Async & Thread Profiler"
 )
 
-st.caption("Real-Time Performance Monitoring Dashboard")
+st.caption(
+    "Real-Time Performance Monitoring Dashboard"
+)
 
 st.markdown("---")
 
@@ -108,6 +112,7 @@ page = st.sidebar.radio(
         "Process Monitor",
         "Thread Monitor",
         "Async Task Monitor",
+        "Execution Profiler",
         "About Project"
     ]
 )
@@ -131,7 +136,7 @@ st.sidebar.markdown("---")
 
 st.sidebar.success("Monitoring System Active")
 
-st.sidebar.caption("TachyonPulse v2.2")
+st.sidebar.caption("TachyonPulse v3.0")
 
 
 # ==========================================
@@ -265,8 +270,6 @@ if (
     )
 
 
-# Keep latest 60 readings
-
 st.session_state.performance_history = (
     st.session_state.performance_history[-60:]
 )
@@ -299,8 +302,6 @@ if page == "Overview":
 
     st.success("TachyonPulse is Running")
 
-    # Monitoring information
-
     duration_col, reading_col = st.columns(2)
 
     with duration_col:
@@ -318,8 +319,6 @@ if page == "Overview":
         )
 
     st.markdown("---")
-
-    # Main metrics
 
     col1, col2, col3 = st.columns(3)
 
@@ -346,13 +345,11 @@ if page == "Overview":
 
     st.markdown("---")
 
-    # Performance graphs
-
     st.header("📈 Live Performance Graphs")
 
     history = st.session_state.performance_history
 
-    if len(history) > 0:
+    if history:
 
         history_df = pd.DataFrame(history)
 
@@ -393,15 +390,11 @@ if page == "Overview":
             f"Total readings collected: {len(history_df)}"
         )
 
-        # CSV export
-
         st.markdown("---")
 
         st.subheader("📥 Export Performance Report")
 
-        csv_data = history_df.to_csv(
-            index=False
-        )
+        csv_data = history_df.to_csv(index=False)
 
         st.download_button(
             label="Download Performance Report (CSV)",
@@ -416,8 +409,6 @@ if page == "Overview":
         st.info("Waiting for performance readings...")
 
     st.markdown("---")
-
-    # Advanced performance analysis
 
     st.header("🚀 Advanced Performance Analysis")
 
@@ -445,8 +436,6 @@ if page == "Overview":
         )
 
     st.markdown("---")
-
-    # System information
 
     st.header("🖥️ System Information")
 
@@ -630,11 +619,8 @@ elif page == "Async Task Monitor":
         col1, col2, col3, col4 = st.columns(4)
 
         col1.metric("Total Tasks", total)
-
         col2.metric("Completed", completed)
-
         col3.metric("Pending", pending)
-
         col4.metric("Failed", failed)
 
         st.markdown("---")
@@ -688,6 +674,229 @@ elif page == "Async Task Monitor":
 
 
 # ==========================================
+# EXECUTION PROFILER PAGE - NEW
+# ==========================================
+
+elif page == "Execution Profiler":
+
+    st.header("⚡ Python Execution Profiler")
+
+    st.write(
+        "Execute Python programs and measure "
+        "execution time, CPU usage and memory consumption."
+    )
+
+    st.markdown("---")
+
+    project_dir = Path(__file__).resolve().parent
+
+    st.subheader("🐍 Run Python Program")
+
+    program_name = st.text_input(
+        "Python Program Name",
+        value="sample.py",
+        help="Enter a Python file located inside your project folder."
+    )
+
+    st.caption(
+        "Only run Python programs that you trust."
+    )
+
+    if st.button(
+        "▶ Run Python Program",
+        use_container_width=True
+    ):
+
+        try:
+
+            program_path = (
+                project_dir / program_name
+            ).resolve()
+
+            # Restrict execution to Python files
+            # located inside the project folder.
+
+            program_path.relative_to(project_dir)
+
+            if program_path.suffix.lower() != ".py":
+                raise ValueError(
+                    "Only Python files are supported."
+                )
+
+            if not program_path.is_file():
+                raise FileNotFoundError(
+                    "Python program not found."
+                )
+
+            with st.spinner(
+                "Executing and monitoring Python program..."
+            ):
+
+                result = profile_program(
+                    str(program_path)
+                )
+
+            st.session_state.last_execution = result
+
+            st.session_state.execution_history.append({
+                "Date": datetime.now().strftime(
+                    "%Y-%m-%d %H:%M:%S"
+                ),
+                "Program": result["Program"],
+                "PID": result["PID"],
+                "Status": result["Status"],
+                "Execution Time": result["Execution Time"],
+                "CPU Time": result["CPU Time"],
+                "Average CPU Usage": result["Average CPU Usage"],
+                "Peak Memory (MB)": result["Peak Memory (MB)"]
+            })
+
+            st.session_state.execution_history = (
+                st.session_state.execution_history[-100:]
+            )
+
+            if result["Status"] == "Completed":
+
+                st.success(
+                    "Python program executed successfully!"
+                )
+
+            else:
+
+                st.warning(
+                    f"Execution status: {result['Status']}"
+                )
+
+        except ValueError as error:
+
+            st.error(str(error))
+
+        except FileNotFoundError as error:
+
+            st.error(str(error))
+
+        except Exception as error:
+
+            st.error(f"Profiler Error: {error}")
+
+    # DISPLAY LAST EXECUTION
+
+    result = st.session_state.last_execution
+
+    if result is not None:
+
+        st.markdown("---")
+
+        st.subheader("📊 Execution Results")
+
+        st.write(
+            "Program:",
+            result["Program"]
+        )
+
+        st.write(
+            "Execution Status:",
+            result["Status"]
+        )
+
+        col1, col2, col3 = st.columns(3)
+
+        col1.metric(
+            "⏱ Execution Time",
+            f"{result['Execution Time']} sec"
+        )
+
+        col2.metric(
+            "🖥 Average CPU Usage",
+            f"{result['Average CPU Usage']}%"
+        )
+
+        col3.metric(
+            "💾 Peak Memory",
+            f"{result['Peak Memory (MB)']} MB"
+        )
+
+        col4, col5 = st.columns(2)
+
+        col4.metric(
+            "Process ID",
+            result["PID"]
+        )
+
+        col5.metric(
+            "CPU Time",
+            f"{result['CPU Time']} sec"
+        )
+
+        st.markdown("---")
+
+        st.subheader("📄 Program Output")
+
+        st.code(
+            result["Output"] or "No output produced."
+        )
+
+        if result["Errors"]:
+
+            st.error("Program Errors")
+
+            st.code(result["Errors"])
+
+    # EXECUTION HISTORY
+
+    st.markdown("---")
+
+    st.subheader("📚 Execution History")
+
+    execution_history = st.session_state.execution_history
+
+    if execution_history:
+
+        history_df = pd.DataFrame(execution_history)
+
+        st.dataframe(
+            history_df,
+            use_container_width=True
+        )
+
+        st.subheader("📈 Execution Time History")
+
+        st.bar_chart(
+            history_df.set_index("Program")[
+                "Execution Time"
+            ]
+        )
+
+        csv_data = history_df.to_csv(index=False)
+
+        st.download_button(
+            "📥 Download Execution Report (CSV)",
+            data=csv_data,
+            file_name="tachyonpulse_execution_report.csv",
+            mime="text/csv",
+            use_container_width=True
+        )
+
+        if st.button(
+            "🗑 Clear Execution History",
+            use_container_width=True
+        ):
+
+            st.session_state.execution_history = []
+
+            st.session_state.last_execution = None
+
+            st.rerun()
+
+    else:
+
+        st.info(
+            "No execution history available. "
+            "Run a Python program to collect results."
+        )
+
+
+# ==========================================
 # ABOUT PROJECT PAGE
 # ==========================================
 
@@ -715,6 +924,14 @@ elif page == "About Project":
     - Async task monitoring
     - Async execution history
     - Async performance graphs
+    - Python execution-time profiling
+    - Child-process CPU monitoring
+    - Average CPU usage calculation
+    - Peak memory monitoring
+    - Program execution status
+    - Execution output reporting
+    - Execution history
+    - Execution report CSV export
 
     Technology Stack:
 
