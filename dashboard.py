@@ -135,8 +135,7 @@ refresh_interval = st.sidebar.selectbox(
 st.sidebar.markdown("---")
 
 st.sidebar.success("Monitoring System Active")
-
-st.sidebar.caption("TachyonPulse v3.0")
+st.sidebar.caption("TachyonPulse v4.0")
 
 
 # ==========================================
@@ -245,11 +244,8 @@ if (
     st.session_state.performance_history.append({
 
         "Time": current_time.strftime("%H:%M:%S"),
-
         "CPU Usage (%)": cpu_value,
-
         "Memory Usage": memory_value,
-
         "Thread Count": int(thread_value)
 
     })
@@ -674,146 +670,150 @@ elif page == "Async Task Monitor":
 
 
 # ==========================================
-# EXECUTION PROFILER PAGE - NEW
+# EXECUTION PROFILER PAGE - DEVELOPMENT 6
 # ==========================================
 
 elif page == "Execution Profiler":
 
-    st.header("⚡ Python Execution Profiler")
+    st.header("⚡ Advanced Python Execution Profiler")
 
     st.write(
-        "Execute Python programs and measure "
-        "execution time, CPU usage and memory consumption."
+        "Measure Python program execution time, "
+        "CPU usage and memory consumption."
     )
 
     st.markdown("---")
 
     project_dir = Path(__file__).resolve().parent
 
-    st.subheader("🐍 Run Python Program")
+    history_file = project_dir / "execution_history.json"
 
-    program_name = st.text_input(
-        "Python Program Name",
-        value="sample.py",
-        help="Enter a Python file located inside your project folder."
+    # ======================================
+    # PYTHON FILE SELECTION
+    # ======================================
+
+    st.subheader("🐍 Select Python Program")
+
+    python_files = sorted(
+        str(file.relative_to(project_dir))
+        for file in project_dir.rglob("*.py")
+        if not any(
+            part in {"venv", ".venv", "__pycache__", ".git"}
+            for part in file.parts
+        )
+        and file.name not in {
+            "dashboard.py",
+            "execution_profiler.py"
+        }
     )
 
-    st.caption(
-        "Only run Python programs that you trust."
-    )
+    if python_files:
 
-    if st.button(
-        "▶ Run Python Program",
-        use_container_width=True
-    ):
-
-        try:
-
-            program_path = (
-                project_dir / program_name
-            ).resolve()
-
-            # Restrict execution to Python files
-            # located inside the project folder.
-
-            program_path.relative_to(project_dir)
-
-            if program_path.suffix.lower() != ".py":
-                raise ValueError(
-                    "Only Python files are supported."
-                )
-
-            if not program_path.is_file():
-                raise FileNotFoundError(
-                    "Python program not found."
-                )
-
-            with st.spinner(
-                "Executing and monitoring Python program..."
-            ):
-
-                result = profile_program(
-                    str(program_path)
-                )
-
-            st.session_state.last_execution = result
-
-            st.session_state.execution_history.append({
-                "Date": datetime.now().strftime(
-                    "%Y-%m-%d %H:%M:%S"
-                ),
-                "Program": result["Program"],
-                "PID": result["PID"],
-                "Status": result["Status"],
-                "Execution Time": result["Execution Time"],
-                "CPU Time": result["CPU Time"],
-                "Average CPU Usage": result["Average CPU Usage"],
-                "Peak Memory (MB)": result["Peak Memory (MB)"]
-            })
-
-            st.session_state.execution_history = (
-                st.session_state.execution_history[-100:]
+        selected_file = st.selectbox(
+            "Choose Python file",
+            python_files,
+            index=(
+                python_files.index("sample.py")
+                if "sample.py" in python_files
+                else 0
             )
+        )
 
-            if result["Status"] == "Completed":
+        st.caption(f"Selected file: {selected_file}")
+
+        st.warning(
+            "Only execute Python programs you trust."
+        )
+
+        # ==================================
+        # RUN PROFILER
+        # ==================================
+
+        if st.button(
+            "▶ Run Execution Profiler",
+            use_container_width=True
+        ):
+
+            try:
+
+                program_path = (
+                    project_dir / selected_file
+                ).resolve()
+
+                program_path.relative_to(project_dir)
+
+                if program_path.suffix.lower() != ".py":
+                    raise ValueError(
+                        "Only Python files are supported."
+                    )
+
+                if not program_path.is_file():
+                    raise FileNotFoundError(
+                        "Python file not found."
+                    )
+
+                with st.spinner(
+                    "Profiling Python program..."
+                ):
+
+                    result = profile_program(
+                        str(program_path)
+                    )
+
+                if not isinstance(result, dict):
+                    raise RuntimeError(
+                        "Profiler did not return a result dictionary. "
+                        "Check execution_profiler.py."
+                    )
+
+                st.session_state.last_execution = result
 
                 st.success(
-                    "Python program executed successfully!"
+                    f"Profiling finished: {result['Status']}"
                 )
 
-            else:
+            except Exception as error:
 
-                st.warning(
-                    f"Execution status: {result['Status']}"
-                )
+                st.error(f"Profiler Error: {error}")
 
-        except ValueError as error:
+    else:
 
-            st.error(str(error))
+        st.warning(
+            "No Python programs found in your project folder."
+        )
 
-        except FileNotFoundError as error:
-
-            st.error(str(error))
-
-        except Exception as error:
-
-            st.error(f"Profiler Error: {error}")
-
-    # DISPLAY LAST EXECUTION
+    # ======================================
+    # LATEST EXECUTION RESULTS
+    # ======================================
 
     result = st.session_state.last_execution
 
-    if result is not None:
+    if result:
 
         st.markdown("---")
 
-        st.subheader("📊 Execution Results")
+        st.subheader("📊 Latest Execution Results")
 
-        st.write(
-            "Program:",
-            result["Program"]
-        )
-
-        st.write(
-            "Execution Status:",
-            result["Status"]
-        )
+        if result["Status"] == "Completed":
+            st.success("Execution Completed")
+        else:
+            st.error("Execution Failed")
 
         col1, col2, col3 = st.columns(3)
 
         col1.metric(
             "⏱ Execution Time",
-            f"{result['Execution Time']} sec"
+            f'{result["Execution Time"]:.3f} sec'
         )
 
         col2.metric(
-            "🖥 Average CPU Usage",
-            f"{result['Average CPU Usage']}%"
+            "🖥 Average CPU",
+            f'{result["Average CPU Usage"]:.2f}%'
         )
 
         col3.metric(
             "💾 Peak Memory",
-            f"{result['Peak Memory (MB)']} MB"
+            f'{result["Peak Memory (MB)"]:.2f} MB'
         )
 
         col4, col5 = st.columns(2)
@@ -825,7 +825,7 @@ elif page == "Execution Profiler":
 
         col5.metric(
             "CPU Time",
-            f"{result['CPU Time']} sec"
+            f'{result["CPU Time"]:.3f} sec'
         )
 
         st.markdown("---")
@@ -838,62 +838,122 @@ elif page == "Execution Profiler":
 
         if result["Errors"]:
 
-            st.error("Program Errors")
+            st.subheader("⚠️ Error Details")
 
             st.code(result["Errors"])
 
-    # EXECUTION HISTORY
+    # ======================================
+    # PERSISTENT EXECUTION HISTORY
+    # ======================================
 
     st.markdown("---")
 
     st.subheader("📚 Execution History")
 
-    execution_history = st.session_state.execution_history
+    try:
 
-    if execution_history:
+        if history_file.exists():
 
-        history_df = pd.DataFrame(execution_history)
+            import json
 
-        st.dataframe(
-            history_df,
-            use_container_width=True
-        )
+            with open(history_file, "r", encoding="utf-8") as file:
+                saved_history = json.load(file)
 
-        st.subheader("📈 Execution Time History")
+            if saved_history:
 
-        st.bar_chart(
-            history_df.set_index("Program")[
-                "Execution Time"
-            ]
-        )
+                history_df = pd.DataFrame(saved_history)
 
-        csv_data = history_df.to_csv(index=False)
+                st.metric(
+                    "Total Executions",
+                    len(history_df)
+                )
 
-        st.download_button(
-            "📥 Download Execution Report (CSV)",
-            data=csv_data,
-            file_name="tachyonpulse_execution_report.csv",
-            mime="text/csv",
-            use_container_width=True
-        )
+                st.dataframe(
+                    history_df,
+                    use_container_width=True
+                )
 
-        if st.button(
-            "🗑 Clear Execution History",
-            use_container_width=True
-        ):
+                # EXECUTION TIME GRAPH
 
-            st.session_state.execution_history = []
+                st.subheader("⏱ Execution Time History")
 
-            st.session_state.last_execution = None
+                if "Execution Time" in history_df.columns:
 
-            st.rerun()
+                    st.line_chart(
+                        history_df,
+                        y="Execution Time"
+                    )
 
-    else:
+                # CPU GRAPH
 
-        st.info(
-            "No execution history available. "
-            "Run a Python program to collect results."
-        )
+                st.subheader("🖥 CPU Usage History")
+
+                if "Average CPU Usage" in history_df.columns:
+
+                    st.line_chart(
+                        history_df,
+                        y="Average CPU Usage"
+                    )
+
+                # MEMORY GRAPH
+
+                st.subheader("💾 Memory Usage History")
+
+                if "Peak Memory (MB)" in history_df.columns:
+
+                    st.line_chart(
+                        history_df,
+                        y="Peak Memory (MB)"
+                    )
+
+                # CSV EXPORT
+
+                st.markdown("---")
+
+                st.subheader("📥 Export Execution Report")
+
+                st.download_button(
+                    "Download Execution History CSV",
+                    data=history_df.to_csv(index=False),
+                    file_name="tachyonpulse_execution_history.csv",
+                    mime="text/csv",
+                    use_container_width=True
+                )
+
+            else:
+
+                st.info("No execution history available.")
+
+        else:
+
+            st.info(
+                "Run a Python program to generate execution history."
+            )
+
+    except Exception as error:
+
+        st.error(f"History loading error: {error}")
+
+    # ======================================
+    # CLEAR EXECUTION HISTORY
+    # ======================================
+
+    if st.button("🗑 Clear Execution History"):
+
+        if history_file.exists():
+            history_file.unlink()
+
+        report_file = project_dir / "execution_report.csv"
+
+        if report_file.exists():
+            report_file.unlink()
+
+        st.session_state.execution_history = []
+        st.session_state.last_execution = None
+
+        st.success("Execution history cleared!")
+
+        st.rerun()
 
 
 # ==========================================
@@ -929,8 +989,12 @@ elif page == "About Project":
     - Average CPU usage calculation
     - Peak memory monitoring
     - Program execution status
+    - Error tracking
     - Execution output reporting
-    - Execution history
+    - Persistent execution history
+    - Execution time charts
+    - CPU usage charts
+    - Memory usage charts
     - Execution report CSV export
 
     Technology Stack:

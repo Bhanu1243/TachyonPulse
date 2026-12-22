@@ -1,88 +1,164 @@
 
-import time
-import psutil
 import subprocess
+import psutil
+import time
 import sys
+import json
+import csv
+import tempfile
+
 from pathlib import Path
+from datetime import datetime
 
 
-def profile_program(file_path, timeout=30):
+HISTORY_FILE = Path("execution_history.json")
+REPORT_FILE = Path("execution_report.csv")
 
-    file_path = Path(file_path).resolve()
 
-    if not file_path.is_file() or file_path.suffix != ".py":
-        raise ValueError("Please select a valid Python file.")
+def save_history(result):
+
+    history = []
+
+    if HISTORY_FILE.exists():
+        try:
+            history = json.loads(
+                HISTORY_FILE.read_text()
+            )
+        except (json.JSONDecodeError, OSError):
+            history = []
+
+    history.append(result)
+
+    HISTORY_FILE.write_text(
+        json.dumps(history, indent=4)
+    )
+
+
+def export_csv(result):
+
+    file_exists = REPORT_FILE.exists()
+
+    with open(REPORT_FILE, "a", newline="") as file:
+
+        writer = csv.DictWriter(
+            file,
+            fieldnames=list(result.keys())
+        )
+
+        if not file_exists:
+            writer.writeheader()
+
+        writer.writerow(result)
+
+
+def profile_program(filename):
+
+    script = Path(filename).resolve()
+
+    if not script.is_file():
+        raise FileNotFoundError("Python file not found")
+
+    if script.suffix.lower() != ".py":
+        raise ValueError("Only Python files are supported")
 
     start_time = time.perf_counter()
 
-    process = psutil.Popen(
-        [sys.executable, str(file_path)],
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-        text=True,
-        cwd=str(file_path.parent)
-    )
-
+    cpu_readings = []
     peak_memory = 0.0
     cpu_time = 0.0
-    timed_out = False
 
-    try:
-        while True:
+    with tempfile.TemporaryFile(mode="w+t") as output_file, \
+         tempfile.TemporaryFile(mode="w+t") as error_file:
+
+        process = subprocess.Popen(
+            [sys.executable, "-u", str(script)],
+            stdout=output_file,
+            stderr=error_file
+        )
+
+        proc = psutil.Process(process.pid)
+
+        while process.poll() is None:
+
             try:
-                with process.oneshot():
-                    cpu = process.cpu_times()
-                    cpu_time = cpu.user + cpu.system
+                cpu = proc.cpu_percent(interval=None)
+                cpu_readings.append(cpu)
 
-                    memory = process.memory_info().rss / (1024 * 1024)
-                    peak_memory = max(peak_memory, memory)
+                memory = (
+                    proc.memory_info().rss
+                    / (1024 * 1024)
+                )
+
+                peak_memory = max(
+                    peak_memory,
+                    memory
+                )
+
+                times = proc.cpu_times()
+
+                cpu_time = times.user + times.system
 
             except psutil.NoSuchProcess:
-                pass
-
-            if process.poll() is not None:
                 break
 
-            if time.perf_counter() - start_time > timeout:
-                timed_out = True
-                process.terminate()
-                break
+            time.sleep(0.05)
 
-            time.sleep(0.02)
+        return_code = process.wait()
 
-    finally:
-        if process.poll() is None:
-            process.terminate()
+        execution_time = (
+            time.perf_counter() - start_time
+        )
 
-        stdout, stderr = process.communicate()
+        output_file.seek(0)
+        error_file.seek(0)
 
-    execution_time = time.perf_counter() - start_time
+        stdout = output_file.read()
+        stderr = error_file.read()
 
     average_cpu = (
-        cpu_time / execution_time * 100
-        if execution_time > 0 else 0
+        sum(cpu_readings) / len(cpu_readings)
+        if cpu_readings else 0.0
     )
 
-    return {
-        "Program": file_path.name,
+    status = (
+        "Completed"
+        if return_code == 0
+        else "Failed"
+    )
+
+    result = {
+        "Program": script.name,
         "PID": process.pid,
-        "Status": (
-            "Timed Out" if timed_out
-            else "Completed" if process.returncode == 0
-            else "Failed"
-        ),
+        "Status": status,
         "Execution Time": round(execution_time, 3),
-        "CPU Time": round(cpu_time, 4),
+        "CPU Time": round(cpu_time, 3),
         "Average CPU Usage": round(average_cpu, 2),
         "Peak Memory (MB)": round(peak_memory, 2),
         "Output": stdout,
-        "Errors": stderr
+        "Errors": stderr,
+        "Return Code": return_code,
+        "Timestamp": datetime.now().isoformat()
     }
+
+    save_history(result)
+    export_csv(result)
+
+    print("\nTachyonPulse - Execution Profiler")
+    print("=" * 40)
+
+    for key, value in result.items():
+        if key not in ("Output", "Errors"):
+            print(f"{key}: {value}")
+
+    print("\nProgram Output:")
+    print(stdout)
+
+    if stderr:
+        print("\nProgram Errors:")
+        print(stderr)
+
+    return result
 
 
 if __name__ == "__main__":
-
-    result = profile_program("sample.py")
-
-    for key, value in result.items():
-        print(f"{key}: {value}")
+    profile_program("sample.py")

@@ -1,0 +1,6 @@
+program,status,execution_time,average_cpu,peak_memory_mb,return_code,error,timestamp
+sample.py,Completed,1.139,0.0,4.36,0,,2026-12-22T17:52:26.350964
+sample.py,25424,Completed,1.168,0.0,0.0,4.36,"Starting Python Program...
+Program Completed!
+Total: 499999500000
+",,0,2026-12-22T18:04:24.708640

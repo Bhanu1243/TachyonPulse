@@ -1,0 +1,25 @@
+[
+    {
+        "program": "sample.py",
+        "status": "Completed",
+        "execution_time": 1.139,
+        "average_cpu": 0.0,
+        "peak_memory_mb": 4.36,
+        "return_code": 0,
+        "error": "",
+        "timestamp": "2026-12-22T17:52:26.350964"
+    },
+    {
+        "Program": "sample.py",
+        "PID": 25424,
+        "Status": "Completed",
+        "Execution Time": 1.168,
+        "CPU Time": 0.0,
+        "Average CPU Usage": 0.0,
+        "Peak Memory (MB)": 4.36,
+        "Output": "Starting Python Program...\nProgram Completed!\nTotal: 499999500000\n",
+        "Errors": "",
+        "Return Code": 0,
+        "Timestamp": "2026-12-22T18:04:24.708640"
+    }
+]
