@@ -1,0 +1,7 @@
+Function Name,File,Line,Calls,Total Time (sec),Cumulative Time (sec)
+<module>,sample.py,1,1,9e-06,0.52298
+main,sample.py,37,1,0.000594,0.522971
+slow_function,sample.py,32,2,1.6e-05,0.4197
+calculate_sum,sample.py,5,1,0.051855,0.051855
+process_data,sample.py,23,1,0.010462,0.017679
+calculate_product,sample.py,14,3,0.000122,0.000122

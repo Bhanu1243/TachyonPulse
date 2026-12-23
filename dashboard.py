@@ -1,4 +1,3 @@
-
 import streamlit as st
 import pandas as pd
 import time
@@ -19,7 +18,7 @@ from async_monitor import (
 )
 
 from execution_profiler import profile_program
-
+from function_page import render_function_profiler
 
 # ==========================================
 # PAGE CONFIGURATION
@@ -113,6 +112,7 @@ page = st.sidebar.radio(
         "Thread Monitor",
         "Async Task Monitor",
         "Execution Profiler",
+        "Function Profiler",
         "About Project"
     ]
 )
@@ -954,7 +954,13 @@ elif page == "Execution Profiler":
         st.success("Execution history cleared!")
 
         st.rerun()
+# ==========================================
+# FUNCTION PROFILER PAGE
+# ==========================================
 
+elif page == "Function Profiler":
+
+    render_function_profiler(Path(__file__).resolve().parent)
 
 # ==========================================
 # ABOUT PROJECT PAGE
