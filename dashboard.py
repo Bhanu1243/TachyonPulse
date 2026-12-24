@@ -9,6 +9,7 @@ from datetime import datetime
 from monitor import get_system_metrics
 from process_monitor import get_process_metrics
 from thread_monitor import get_thread_metrics
+from external_profiler_page import render_external_profiler
 
 from async_monitor import (
     run_async_monitor,
@@ -113,6 +114,7 @@ page = st.sidebar.radio(
         "Async Task Monitor",
         "Execution Profiler",
         "Function Profiler",
+        "External Process Profiler",
         "About Project"
     ]
 )
@@ -962,6 +964,15 @@ elif page == "Function Profiler":
 
     render_function_profiler(Path(__file__).resolve().parent)
 
+# ==========================================
+# EXTERNAL PROCESS PROFILER PAGE
+# ==========================================
+
+elif page == "External Process Profiler":
+
+    render_external_profiler(
+        Path(__file__).resolve().parent
+    )
 # ==========================================
 # ABOUT PROJECT PAGE
 # ==========================================

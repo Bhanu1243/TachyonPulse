@@ -1,0 +1,4 @@
+tid:32540;sampling_target.py:<module>:16 11255
+tid:32540;sampling_target.py:<module>:15;sampling_target.py:calculate_data:7 2551
+tid:32540;sampling_target.py:<module>:15;sampling_target.py:calculate_data:6 1175
+tid:32540;sampling_target.py:<module>:15 14

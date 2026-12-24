@@ -1,0 +1,219 @@
+{
+    "project": "TachyonPulse",
+    "module": "PID Attachment Engine",
+    "status": "completed",
+    "pid": 8496,
+    "total_readings": 30,
+    "monitoring_data": [
+        {
+            "timestamp": "2026-12-24T22:55:49.229556",
+            "pid": 8496,
+            "cpu_percent": 0.0,
+            "memory_mb": 19.99,
+            "threads": 1
+        },
+        {
+            "timestamp": "2026-12-24T22:55:50.244129",
+            "pid": 8496,
+            "cpu_percent": 0.0,
+            "memory_mb": 20.02,
+            "threads": 1
+        },
+        {
+            "timestamp": "2026-12-24T22:55:51.256123",
+            "pid": 8496,
+            "cpu_percent": 0.0,
+            "memory_mb": 20.02,
+            "threads": 1
+        },
+        {
+            "timestamp": "2026-12-24T22:55:52.291116",
+            "pid": 8496,
+            "cpu_percent": 0.0,
+            "memory_mb": 20.02,
+            "threads": 1
+        },
+        {
+            "timestamp": "2026-12-24T22:55:53.298609",
+            "pid": 8496,
+            "cpu_percent": 0.0,
+            "memory_mb": 20.02,
+            "threads": 1
+        },
+        {
+            "timestamp": "2026-12-24T22:55:54.306569",
+            "pid": 8496,
+            "cpu_percent": 1.6,
+            "memory_mb": 20.02,
+            "threads": 1
+        },
+        {
+            "timestamp": "2026-12-24T22:55:55.315767",
+            "pid": 8496,
+            "cpu_percent": 0.0,
+            "memory_mb": 20.02,
+            "threads": 1
+        },
+        {
+            "timestamp": "2026-12-24T22:55:56.322322",
+            "pid": 8496,
+            "cpu_percent": 1.5,
+            "memory_mb": 20.02,
+            "threads": 1
+        },
+        {
+            "timestamp": "2026-12-24T22:55:57.330933",
+            "pid": 8496,
+            "cpu_percent": 0.0,
+            "memory_mb": 20.02,
+            "threads": 1
+        },
+        {
+            "timestamp": "2026-12-24T22:55:58.382116",
+            "pid": 8496,
+            "cpu_percent": 1.5,
+            "memory_mb": 20.02,
+            "threads": 1
+        },
+        {
+            "timestamp": "2026-12-24T22:55:59.390052",
+            "pid": 8496,
+            "cpu_percent": 0.0,
+            "memory_mb": 20.02,
+            "threads": 1
+        },
+        {
+            "timestamp": "2026-12-24T22:56:00.400707",
+            "pid": 8496,
+            "cpu_percent": 1.6,
+            "memory_mb": 20.02,
+            "threads": 1
+        },
+        {
+            "timestamp": "2026-12-24T22:56:01.415210",
+            "pid": 8496,
+            "cpu_percent": 0.0,
+            "memory_mb": 20.02,
+            "threads": 1
+        },
+        {
+            "timestamp": "2026-12-24T22:56:02.421676",
+            "pid": 8496,
+            "cpu_percent": 0.0,
+            "memory_mb": 20.02,
+            "threads": 1
+        },
+        {
+            "timestamp": "2026-12-24T22:56:03.428035",
+            "pid": 8496,
+            "cpu_percent": 1.6,
+            "memory_mb": 20.02,
+            "threads": 1
+        },
+        {
+            "timestamp": "2026-12-24T22:56:04.434053",
+            "pid": 8496,
+            "cpu_percent": 0.0,
+            "memory_mb": 20.02,
+            "threads": 1
+        },
+        {
+            "timestamp": "2026-12-24T22:56:05.441097",
+            "pid": 8496,
+            "cpu_percent": 0.0,
+            "memory_mb": 20.02,
+            "threads": 1
+        },
+        {
+            "timestamp": "2026-12-24T22:56:06.452092",
+            "pid": 8496,
+            "cpu_percent": 0.0,
+            "memory_mb": 20.02,
+            "threads": 1
+        },
+        {
+            "timestamp": "2026-12-24T22:56:07.458112",
+            "pid": 8496,
+            "cpu_percent": 1.5,
+            "memory_mb": 20.02,
+            "threads": 1
+        },
+        {
+            "timestamp": "2026-12-24T22:56:08.467420",
+            "pid": 8496,
+            "cpu_percent": 0.0,
+            "memory_mb": 20.02,
+            "threads": 1
+        },
+        {
+            "timestamp": "2026-12-24T22:56:09.476855",
+            "pid": 8496,
+            "cpu_percent": 1.5,
+            "memory_mb": 20.02,
+            "threads": 1
+        },
+        {
+            "timestamp": "2026-12-24T22:56:10.485205",
+            "pid": 8496,
+            "cpu_percent": 0.0,
+            "memory_mb": 20.02,
+            "threads": 1
+        },
+        {
+            "timestamp": "2026-12-24T22:56:11.492679",
+            "pid": 8496,
+            "cpu_percent": 1.5,
+            "memory_mb": 20.02,
+            "threads": 1
+        },
+        {
+            "timestamp": "2026-12-24T22:56:12.502850",
+            "pid": 8496,
+            "cpu_percent": 0.0,
+            "memory_mb": 20.02,
+            "threads": 1
+        },
+        {
+            "timestamp": "2026-12-24T22:56:13.513939",
+            "pid": 8496,
+            "cpu_percent": 1.5,
+            "memory_mb": 20.02,
+            "threads": 1
+        },
+        {
+            "timestamp": "2026-12-24T22:56:14.540319",
+            "pid": 8496,
+            "cpu_percent": 1.5,
+            "memory_mb": 20.02,
+            "threads": 1
+        },
+        {
+            "timestamp": "2026-12-24T22:56:15.549804",
+            "pid": 8496,
+            "cpu_percent": 0.0,
+            "memory_mb": 20.02,
+            "threads": 1
+        },
+        {
+            "timestamp": "2026-12-24T22:56:16.567010",
+            "pid": 8496,
+            "cpu_percent": 1.5,
+            "memory_mb": 20.02,
+            "threads": 1
+        },
+        {
+            "timestamp": "2026-12-24T22:56:17.576686",
+            "pid": 8496,
+            "cpu_percent": 1.5,
+            "memory_mb": 20.02,
+            "threads": 1
+        },
+        {
+            "timestamp": "2026-12-24T22:56:18.585672",
+            "pid": 8496,
+            "cpu_percent": 1.5,
+            "memory_mb": 20.02,
+            "threads": 1
+        }
+    ]
+}
