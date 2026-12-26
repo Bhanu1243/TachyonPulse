@@ -314,3 +314,42 @@ TachyonPulse â€“ Python Performance Monitoring \& Profiling Tool
 
 
 
+
+---
+
+## Week 1 – External Process Profiling
+
+### Completed Features
+
+1. PID Attachment Engine
+   - Detects running Python processes.
+   - Validates process IDs.
+   - Monitors CPU, memory, and thread information.
+
+2. Raw Stack Trace Collection
+   - Integrated py-spy 0.4.4.
+   - Collected live stack traces from an external Python process.
+   - Saved stack output in stacks.txt.
+
+3. Target Workload Simulator
+   - Created CPU-intensive calculation workloads.
+   - Tested data-processing and blocking functions.
+   - Successfully executed sample.py.
+
+4. Flamegraph Generation
+   - Profiled the running sampling_target.py process.
+   - Collected 3,367 samples.
+   - Generated sampling_target_profile.svg.
+
+### Technologies Used
+- Python 3.15.2
+- py-spy
+- psutil
+- Streamlit
+- PowerShell
+
+### Week 1 Status
+Core PID attachment, live stack sampling, workload testing, and SVG flamegraph generation verified.
+
+Note: The generated flamegraph is from sampling_target.py, not sample.py.
+
