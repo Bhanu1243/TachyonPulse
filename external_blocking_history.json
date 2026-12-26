@@ -1,0 +1,18 @@
+{
+    "project": "TachyonPulse",
+    "module": "External Runtime Detector",
+    "pid": 23752,
+    "status": "completed",
+    "detection_method": "Process interval monitoring",
+    "events": [
+        {
+            "timestamp": "2026-12-26T15:40:12.876241",
+            "pid": 23752,
+            "observed_interval_ms": 101.09,
+            "cpu_time_ms": 0.0,
+            "threshold_ms": 100,
+            "status": "SLOW_INTERVAL"
+        }
+    ],
+    "total_events": 1
+}

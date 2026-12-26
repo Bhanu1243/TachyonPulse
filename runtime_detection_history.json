@@ -1,0 +1,10 @@
+[
+    {
+        "timestamp": "2026-12-25 01:23:22",
+        "function": "blocking_task",
+        "line": 62,
+        "duration_ms": 204.23,
+        "threshold_ms": 50.0,
+        "status": "Blocking detected"
+    }
+]

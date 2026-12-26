@@ -1,4 +1,54 @@
-tid:32540;sampling_target.py:<module>:16 11255
-tid:32540;sampling_target.py:<module>:15;sampling_target.py:calculate_data:7 2551
-tid:32540;sampling_target.py:<module>:15;sampling_target.py:calculate_data:6 1175
-tid:32540;sampling_target.py:<module>:15 14
+﻿Process 9464: "C:\Users\Bhanu prakash\TachyonPulse\venv\Scripts\python.exe" sampling_target.py
+Python v3.15.2 (C:\Users\Bhanu prakash\AppData\Local\Python\pythoncore-3.15-64\python.exe)
+
+Thread 2512 (idle)
+    <module> (sampling_target.py:16)
+Process 9464: "C:\Users\Bhanu prakash\TachyonPulse\venv\Scripts\python.exe" sampling_target.py
+Python v3.15.2 (C:\Users\Bhanu prakash\AppData\Local\Python\pythoncore-3.15-64\python.exe)
+
+Thread 2512 (idle)
+    <module> (sampling_target.py:16)
+Process 9464: "C:\Users\Bhanu prakash\TachyonPulse\venv\Scripts\python.exe" sampling_target.py
+Python v3.15.2 (C:\Users\Bhanu prakash\AppData\Local\Python\pythoncore-3.15-64\python.exe)
+
+Thread 2512 (active+gil)
+    calculate_data (sampling_target.py:7)
+    <module> (sampling_target.py:15)
+Process 9464: "C:\Users\Bhanu prakash\TachyonPulse\venv\Scripts\python.exe" sampling_target.py
+Python v3.15.2 (C:\Users\Bhanu prakash\AppData\Local\Python\pythoncore-3.15-64\python.exe)
+
+Thread 2512 (active+gil)
+    calculate_data (sampling_target.py:6)
+    <module> (sampling_target.py:15)
+Process 9464: "C:\Users\Bhanu prakash\TachyonPulse\venv\Scripts\python.exe" sampling_target.py
+Python v3.15.2 (C:\Users\Bhanu prakash\AppData\Local\Python\pythoncore-3.15-64\python.exe)
+
+Thread 2512 (active+gil)
+    calculate_data (sampling_target.py:7)
+    <module> (sampling_target.py:15)
+Process 9464: "C:\Users\Bhanu prakash\TachyonPulse\venv\Scripts\python.exe" sampling_target.py
+Python v3.15.2 (C:\Users\Bhanu prakash\AppData\Local\Python\pythoncore-3.15-64\python.exe)
+
+Thread 2512 (idle)
+    <module> (sampling_target.py:16)
+Process 9464: "C:\Users\Bhanu prakash\TachyonPulse\venv\Scripts\python.exe" sampling_target.py
+Python v3.15.2 (C:\Users\Bhanu prakash\AppData\Local\Python\pythoncore-3.15-64\python.exe)
+
+Thread 2512 (idle)
+    <module> (sampling_target.py:16)
+Process 9464: "C:\Users\Bhanu prakash\TachyonPulse\venv\Scripts\python.exe" sampling_target.py
+Python v3.15.2 (C:\Users\Bhanu prakash\AppData\Local\Python\pythoncore-3.15-64\python.exe)
+
+Thread 2512 (idle)
+    <module> (sampling_target.py:16)
+Process 9464: "C:\Users\Bhanu prakash\TachyonPulse\venv\Scripts\python.exe" sampling_target.py
+Python v3.15.2 (C:\Users\Bhanu prakash\AppData\Local\Python\pythoncore-3.15-64\python.exe)
+
+Thread 2512 (active+gil)
+    calculate_data (sampling_target.py:7)
+    <module> (sampling_target.py:15)
+Process 9464: "C:\Users\Bhanu prakash\TachyonPulse\venv\Scripts\python.exe" sampling_target.py
+Python v3.15.2 (C:\Users\Bhanu prakash\AppData\Local\Python\pythoncore-3.15-64\python.exe)
+
+Thread 2512 (idle)
+    <module> (sampling_target.py:16)

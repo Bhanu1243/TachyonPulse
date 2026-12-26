@@ -9,13 +9,21 @@ from datetime import datetime
 from monitor import get_system_metrics
 from process_monitor import get_process_metrics
 from thread_monitor import get_thread_metrics
+from async_block_detector import analyze_file
 from external_profiler_page import render_external_profiler
-
+import subprocess
+import sys
+import json
+from runtime_detection_history import (
+    load_history as load_runtime_history,
+    save_detection,
+    clear_history as clear_runtime_history
+)
 from async_monitor import (
     run_async_monitor,
-    save_history,
-    load_history,
-    clear_history
+    save_history as save_async_history,
+    load_history as load_async_history,
+    clear_history as clear_async_history
 )
 
 from execution_profiler import profile_program
@@ -115,6 +123,9 @@ page = st.sidebar.radio(
         "Execution Profiler",
         "Function Profiler",
         "External Process Profiler",
+        "Async Blocking Detector",
+        "Runtime Blocking Detector",
+        "Function-Level Blocking Detector",
         "About Project"
     ]
 )
@@ -573,105 +584,107 @@ elif page == "Async Task Monitor":
         "▶ Run New Async Tasks",
         use_container_width=True
     ):
-
         try:
-
             with st.spinner("Executing asynchronous tasks..."):
-
-                results = asyncio.run(
-                    run_async_monitor()
-                )
-
-                save_history(results)
+                results = asyncio.run(run_async_monitor())
+                save_async_history(results)
 
             st.success(
                 "Async tasks completed and saved successfully!"
             )
 
         except Exception as error:
-
             st.error(f"Async monitoring error: {error}")
 
-    history = load_history()
+    async_history = load_async_history()
 
     st.markdown("---")
-
     st.subheader("📊 Async Performance Statistics")
 
-    if history:
-
-        total = len(history)
+    if async_history:
+        total = len(async_history)
 
         completed = sum(
-            task.get("Status") == "Completed"
-            for task in history
+            str(task.get("Status", task.get("status", ""))).lower()
+            == "completed"
+            for task in async_history
         )
 
         failed = sum(
-            task.get("Status") == "Failed"
-            for task in history
+            str(task.get("Status", task.get("status", ""))).lower()
+            == "failed"
+            for task in async_history
         )
 
         pending = total - completed - failed
 
         col1, col2, col3, col4 = st.columns(4)
-
         col1.metric("Total Tasks", total)
         col2.metric("Completed", completed)
         col3.metric("Pending", pending)
         col4.metric("Failed", failed)
 
         st.markdown("---")
-
         st.subheader("📈 Task Execution Time")
 
-        df = pd.DataFrame(history)
+        df = pd.DataFrame(async_history)
 
-        if "Execution Time" in df.columns:
+        execution_time_column = next(
+            (
+                column for column in ("Execution Time", "execution_time")
+                if column in df.columns
+            ),
+            None
+        )
 
-            df["Execution Time"] = pd.to_numeric(
-                df["Execution Time"],
+        if execution_time_column:
+            df[execution_time_column] = pd.to_numeric(
+                df[execution_time_column],
                 errors="coerce"
             )
 
-            df["Task Label"] = [
-                f"{task.get('Task Name', 'Task')} #{i + 1}"
-                for i, task in enumerate(history)
-            ]
+            task_name_column = next(
+                (
+                    column for column in ("Task Name", "task_name", "Name")
+                    if column in df.columns
+                ),
+                None
+            )
 
-            st.bar_chart(
-                df.set_index("Task Label")["Execution Time"]
+            if task_name_column:
+                df["Task Label"] = [
+                    f"{name} #{index + 1}"
+                    for index, name in enumerate(df[task_name_column])
+                ]
+                chart_data = df.set_index("Task Label")[execution_time_column]
+            else:
+                chart_data = df[execution_time_column]
+
+            st.bar_chart(chart_data)
+        else:
+            st.info(
+                "No execution-time field is available in the saved task records."
             )
 
         st.markdown("---")
-
         st.subheader("📋 Complete Task History")
-
-        st.dataframe(
-            df,
-            use_container_width=True
-        )
+        st.dataframe(df, use_container_width=True)
 
         if st.button(
             "🗑 Clear Task History",
             use_container_width=True
         ):
-
-            clear_history()
-
+            clear_async_history()
             st.success("Task history cleared!")
-
             st.rerun()
 
     else:
-
         st.info(
             "No async task history available. "
             "Click Run New Async Tasks to begin."
         )
 
 
-# ==========================================
 # EXECUTION PROFILER PAGE - DEVELOPMENT 6
 # ==========================================
 
@@ -976,10 +989,308 @@ elif page == "External Process Profiler":
 # ==========================================
 # ABOUT PROJECT PAGE
 # ==========================================
+elif page == "Async Blocking Detector":
+
+    st.title("🔍 Async Blocking Call Detector")
+
+    st.markdown(
+        "Detect potential blocking operations inside Python async functions."
+    )
+
+    st.info(
+        "This tool performs static source-code analysis. "
+        "It does not execute the selected Python file."
+    )
+
+    file_path = st.text_input(
+        "Enter Python file path",
+        value="async_blocking_sample.py"
+    )
+
+    if st.button("Analyze Python File"):
+
+        try:
+            findings = analyze_file(file_path)
+
+            st.subheader("Analysis Results")
+
+            if findings:
+                st.error(
+                    f"Found {len(findings)} potential blocking call(s)."
+                )
+
+                df = pd.DataFrame(findings)
+                st.dataframe(df, use_container_width=True)
+
+            else:
+                st.success("No known blocking calls found!")
+
+            st.success("Analysis completed.")
+
+        except FileNotFoundError:
+            st.error("Python file not found. Check the file path.")
+
+        except SyntaxError as error:
+            st.error(f"Python syntax error: {error}")
+
+        except Exception as error:
+            st.error(f"Analysis failed: {error}")
+
+elif page == "Runtime Blocking Detector":
+
+    st.title("⏱️ Runtime Blocking-Time Detector")
+
+    st.markdown(
+        "Measure blocking operations and maintain detection history."
+    )
+
+    st.info(
+        "This test runs a sample workload inside the detector. "
+        "It does not attach to an external process."
+    )
+
+    st.metric("Detection Threshold", "50 ms")
+
+    if st.button("Start Runtime Detection"):
+        try:
+            with st.spinner("Measuring blocking operations..."):
+                result = subprocess.run(
+                    [sys.executable, "runtime_block_detector.py"],
+                    capture_output=True,
+                    text=True,
+                    timeout=15
+                )
+
+            if result.returncode == 0:
+                st.subheader("Latest Runtime Analysis")
+                st.code(result.stdout, language="text")
+
+                function_match = re.search(r"Function\s*:\s*(.+)", result.stdout)
+                line_match = re.search(r"Line\s*:\s*(\d+)", result.stdout)
+                duration_match = re.search(
+                    r"Duration\s*:\s*([\d.]+)\s*ms", result.stdout
+                )
+                threshold_match = re.search(
+                    r"Threshold\s*:\s*([\d.]+)\s*ms", result.stdout
+                )
+
+                if "BLOCKING DETECTED" in result.stdout:
+                    save_detection({
+                        "function": function_match.group(1).strip()
+                            if function_match else "Unknown",
+                        "line": int(line_match.group(1))
+                            if line_match else 0,
+                        "duration_ms": float(duration_match.group(1))
+                            if duration_match else 0.0,
+                        "threshold_ms": float(threshold_match.group(1))
+                            if threshold_match else 50.0,
+                        "status": "Blocking detected"
+                    })
+                    st.error("Blocking operation detected!")
+                else:
+                    save_detection({
+                        "function": "None",
+                        "line": 0,
+                        "duration_ms": 0.0,
+                        "threshold_ms": 50.0,
+                        "status": "No blocking detected"
+                    })
+                    st.success(
+                        "No blocking operation exceeded the threshold."
+                    )
+            else:
+                st.error("Runtime detector execution failed.")
+                st.code(result.stderr)
+
+        except subprocess.TimeoutExpired:
+            st.error("Runtime detection timed out.")
+        except Exception as error:
+            st.error(f"Error: {error}")
+
+    st.markdown("---")
+    st.subheader("📊 Runtime Detection History")
+
+    runtime_history = load_runtime_history()
+
+    if runtime_history:
+        df = pd.DataFrame(runtime_history)
+
+        if "status" not in df.columns:
+            df["status"] = (
+                df["Status"] if "Status" in df.columns else "Unknown"
+            )
+
+        defaults_for_history = {
+            "duration_ms": 0.0,
+            "timestamp": "Unknown",
+            "function": "Unknown",
+            "line": 0,
+            "threshold_ms": 50.0
+        }
+        for column, default_value in defaults_for_history.items():
+            if column not in df.columns:
+                df[column] = default_value
+
+        df["status"] = df["status"].fillna("Unknown").astype(str)
+        detected = df[
+            df["status"].str.strip().str.lower() == "blocking detected"
+        ]
+
+        col1, col2, col3 = st.columns(3)
+        col1.metric("Total Tests", len(df))
+        col2.metric("Blocking Events", len(detected))
+
+        average_duration = (
+            pd.to_numeric(detected["duration_ms"], errors="coerce").mean()
+            if not detected.empty else 0
+        )
+        if pd.isna(average_duration):
+            average_duration = 0
+
+        col3.metric(
+            "Average Blocking Duration",
+            f"{average_duration:.2f} ms"
+        )
+
+        if not detected.empty:
+            st.markdown("### Blocking Duration Chart")
+            chart_data = detected[["timestamp", "duration_ms"]].copy()
+            chart_data["timestamp"] = pd.to_datetime(
+                chart_data["timestamp"], errors="coerce"
+            )
+            chart_data["duration_ms"] = pd.to_numeric(
+                chart_data["duration_ms"], errors="coerce"
+            )
+            chart_data = chart_data.dropna(
+                subset=["timestamp", "duration_ms"]
+            )
+
+            if not chart_data.empty:
+                chart_data = chart_data.set_index("timestamp")
+                st.line_chart(
+                    chart_data,
+                    y="duration_ms",
+                    use_container_width=True
+                )
+
+        st.markdown("### Previous Detection Records")
+        st.dataframe(
+            df.iloc[::-1],
+            use_container_width=True,
+            hide_index=True
+        )
+
+        if st.button("Clear Detection History"):
+            clear_runtime_history()
+            st.success("Detection history cleared.")
+            st.rerun()
+    else:
+        st.info(
+            "No runtime history available. Run a detection to create records."
+        )
+
+
+# ==========================================
+# FUNCTION-LEVEL BLOCKING DETECTOR PAGE
+# ==========================================
+
+elif page == "Function-Level Blocking Detector":
+
+    st.title("Function-Level Blocking Detector")
+
+    st.markdown(
+        "Analyze actual blocking functions and view detection reports."
+    )
+
+    report_file = (
+        Path(__file__).resolve().parent
+        / "async_blocking_report.json"
+    )
+
+    if st.button("Refresh Blocking Analysis", use_container_width=True):
+
+        if report_file.exists():
+
+            try:
+                report = json.loads(
+                    report_file.read_text(encoding="utf-8")
+                )
+
+                events = report.get("events", [])
+
+                st.subheader("Latest Blocking Analysis")
+
+                col1, col2, col3 = st.columns(3)
+
+                col1.metric(
+                    "Total Blocking Events",
+                    report.get("total_events", len(events))
+                )
+
+                col2.metric(
+                    "Threshold",
+                    f"{report.get('threshold_ms', 0)} ms"
+                )
+
+                average = (
+                    sum(e.get("duration_ms", 0) for e in events)
+                    / len(events)
+                    if events else 0
+                )
+
+                col3.metric(
+                    "Average Duration",
+                    f"{average:.2f} ms"
+                )
+
+                if events:
+
+                    st.error("Blocking functions detected!")
+
+                    df = pd.DataFrame(events)
+
+                    st.subheader("Function Details")
+
+                    st.dataframe(
+                        df,
+                        use_container_width=True,
+                        hide_index=True
+                    )
+
+                    st.subheader("Blocking Duration Chart")
+
+                    chart_df = df[
+                        ["function", "duration_ms"]
+                    ].set_index("function")
+
+                    st.bar_chart(chart_df)
+
+                    st.download_button(
+                        "Download JSON Report",
+                        data=report_file.read_bytes(),
+                        file_name="async_blocking_report.json",
+                        mime="application/json"
+                    )
+
+                else:
+                    st.success("No blocking functions detected.")
+
+            except Exception as error:
+                st.error(f"Report reading failed: {error}")
+
+        else:
+            st.warning(
+                "No report found. Run async_blocking_detector.py first."
+            )
+
+    else:
+        st.info(
+            "Click Refresh Blocking Analysis to load the latest report."
+        )
 
 elif page == "About Project":
 
-    st.header("About TachyonPulse")
+    st.title("⚡ About TachyonPulse")
 
     st.write("""
     TachyonPulse is a Python-based performance
@@ -1013,6 +1324,12 @@ elif page == "About Project":
     - CPU usage charts
     - Memory usage charts
     - Execution report CSV export
+    - Function profiling
+    - External process profiling
+    - Flamegraph generation
+    - Async blocking-call detection
+    - Runtime blocking-time detection
+    - Runtime detection history
 
     Technology Stack:
 
@@ -1026,7 +1343,6 @@ elif page == "About Project":
     """)
 
 
-# ==========================================
 # FOOTER
 # ==========================================
 

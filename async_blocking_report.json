@@ -1,0 +1,18 @@
+{
+    "project": "TachyonPulse",
+    "module": "Function-Level Blocking Detector",
+    "status": "completed",
+    "threshold_ms": 100,
+    "total_events": 1,
+    "events": [
+        {
+            "timestamp": "2026-12-26T15:48:23.848458",
+            "function": "blocking_task",
+            "filename": "C:\\Users\\Bhanu prakash\\TachyonPulse\\async_blocking_detector.py",
+            "line_number": 53,
+            "duration_ms": 200.41,
+            "threshold_ms": 100,
+            "status": "BLOCKING_DETECTED"
+        }
+    ]
+}
