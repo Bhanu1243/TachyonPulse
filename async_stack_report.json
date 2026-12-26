@@ -1,0 +1,70 @@
+[
+    {
+        "task_name": "TachyonPulse-Task-One",
+        "status": "running",
+        "stack": [
+            {
+                "function": "sample_task",
+                "file": "C:\\Users\\Bhanu prakash\\TachyonPulse\\async_stack_walker.py",
+                "line": 36
+            }
+        ]
+    },
+    {
+        "task_name": "TachyonPulse-Task-Two",
+        "status": "running",
+        "stack": [
+            {
+                "function": "sample_task",
+                "file": "C:\\Users\\Bhanu prakash\\TachyonPulse\\async_stack_walker.py",
+                "line": 36
+            }
+        ]
+    },
+    {
+        "task_name": "Task-1",
+        "status": "running",
+        "stack": [
+            {
+                "function": "<module>",
+                "file": "C:\\Users\\Bhanu prakash\\TachyonPulse\\async_stack_walker.py",
+                "line": 85
+            },
+            {
+                "function": "run",
+                "file": "C:\\Users\\Bhanu prakash\\AppData\\Local\\Python\\pythoncore-3.15-64\\Lib\\asyncio\\runners.py",
+                "line": 205
+            },
+            {
+                "function": "run",
+                "file": "C:\\Users\\Bhanu prakash\\AppData\\Local\\Python\\pythoncore-3.15-64\\Lib\\asyncio\\runners.py",
+                "line": 128
+            },
+            {
+                "function": "run_until_complete",
+                "file": "C:\\Users\\Bhanu prakash\\AppData\\Local\\Python\\pythoncore-3.15-64\\Lib\\asyncio\\base_events.py",
+                "line": 711
+            },
+            {
+                "function": "run_forever",
+                "file": "C:\\Users\\Bhanu prakash\\AppData\\Local\\Python\\pythoncore-3.15-64\\Lib\\asyncio\\base_events.py",
+                "line": 682
+            },
+            {
+                "function": "_run_once",
+                "file": "C:\\Users\\Bhanu prakash\\AppData\\Local\\Python\\pythoncore-3.15-64\\Lib\\asyncio\\base_events.py",
+                "line": 2073
+            },
+            {
+                "function": "_run",
+                "file": "C:\\Users\\Bhanu prakash\\AppData\\Local\\Python\\pythoncore-3.15-64\\Lib\\asyncio\\events.py",
+                "line": 94
+            },
+            {
+                "function": "main",
+                "file": "C:\\Users\\Bhanu prakash\\TachyonPulse\\async_stack_walker.py",
+                "line": 58
+            }
+        ]
+    }
+]

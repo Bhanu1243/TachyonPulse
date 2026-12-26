@@ -1,7 +1,22 @@
 Function Name,File,Line,Calls,Total Time (sec),Cumulative Time (sec)
-<module>,sample.py,1,1,9e-06,0.52298
-main,sample.py,37,1,0.000594,0.522971
-slow_function,sample.py,32,2,1.6e-05,0.4197
-calculate_sum,sample.py,5,1,0.051855,0.051855
-process_data,sample.py,23,1,0.010462,0.017679
-calculate_product,sample.py,14,3,0.000122,0.000122
+<built-in method builtins.exec>,~,0,1,2.1e-05,0.495921
+<module>,sample.py,1,1,6e-06,0.4959
+main,sample.py,37,1,0.000652,0.495894
+slow_function,sample.py,32,2,1.1e-05,0.424608
+<built-in method time.sleep>,~,0,2,0.424597,0.424597
+calculate_sum,sample.py,5,1,0.04222,0.04222
+process_data,sample.py,23,1,0.008381,0.014167
+<built-in method builtins.print>,~,0,4,0.014153,0.014153
+<method 'append' of 'list' objects>,~,0,50000,0.005785,0.005785
+<built-in method builtins.compile>,~,0,1,0.000293,0.000293
+calculate_product,sample.py,14,3,9.5e-05,9.5e-05
+<built-in method _io.open>,~,0,1,5.7e-05,6.1e-05
+<method 'read' of '_io.TextIOWrapper' objects>,~,0,1,4.7e-05,5.1e-05
+<method 'disable' of '_lsprof.Profiler' objects>,~,0,1,5.1e-05,5.1e-05
+<method '__exit__' of '_io._IOBase' objects>,~,0,1,1.6e-05,1.6e-05
+decode,<frozen codecs>,322,1,3e-06,5e-06
+__init__,<frozen codecs>,312,1,4e-06,4e-06
+<built-in method _codecs.utf_8_decode>,~,0,1,2e-06,2e-06
+<method '__enter__' of '_io._IOBase' objects>,~,0,1,1e-06,1e-06
+<built-in method builtins.len>,~,0,1,1e-06,1e-06
+__init__,<frozen codecs>,263,1,0.0,0.0

@@ -125,6 +125,8 @@ page = st.sidebar.radio(
         "External Process Profiler",
         "Async Blocking Detector",
         "Runtime Blocking Detector",
+        "Event-Loop Blocker Detector",
+        "Overhead Audit",
         "Function-Level Blocking Detector",
         "About Project"
     ]
@@ -1194,6 +1196,63 @@ elif page == "Runtime Blocking Detector":
 # FUNCTION-LEVEL BLOCKING DETECTOR PAGE
 # ==========================================
 
+elif page == "Event-Loop Blocker Detector":
+
+    st.header("Event-Loop Blocker Detector")
+    st.caption("Detect blocking operations exceeding 50 milliseconds.")
+
+    report_file = Path("event_loop_blocker_report.json")
+
+    if st.button("Run Event-Loop Detection"):
+
+        with st.spinner("Analyzing event loop..."):
+
+            result = subprocess.run(
+                [sys.executable, "event_loop_blocker.py"],
+                capture_output=True,
+                text=True
+            )
+
+        st.code(result.stdout)
+
+        if result.returncode != 0:
+            st.error("Detector execution failed.")
+            st.code(result.stderr)
+
+    st.markdown("---")
+    st.subheader("Latest Detection Report")
+
+    if report_file.exists():
+
+        with open(report_file, "r", encoding="utf-8") as file:
+            report = json.load(file)
+
+        if report:
+
+            df = pd.DataFrame(report)
+
+            col1, col2 = st.columns(2)
+
+            with col1:
+                st.metric("Total Blocking Events", len(df))
+
+            with col2:
+                st.metric("Detection Threshold", "50 ms")
+
+            st.dataframe(df, use_container_width=True)
+
+            st.download_button(
+                "Download Detection Report",
+                data=json.dumps(report, indent=4),
+                file_name="event_loop_blocker_report.json",
+                mime="application/json"
+            )
+
+        else:
+            st.info("No blocking events detected.")
+
+    else:
+        st.info("No report available. Run detection first.")
 elif page == "Function-Level Blocking Detector":
 
     st.title("Function-Level Blocking Detector")
@@ -1287,7 +1346,56 @@ elif page == "Function-Level Blocking Detector":
         st.info(
             "Click Refresh Blocking Analysis to load the latest report."
         )
+elif page == "Overhead Audit":
 
+    st.title("⚡ TachyonPulse Overhead Audit")
+
+    st.write("Measure profiler performance overhead against the 2% target.")
+
+    report_file = Path("overhead_audit_report.json")
+
+    if st.button("Run Overhead Audit"):
+
+        result = subprocess.run(
+            [sys.executable, "overhead_audit.py"],
+            capture_output=True,
+            text=True
+        )
+
+        st.text(result.stdout)
+
+        if result.stderr:
+            st.error(result.stderr)
+
+    if report_file.exists():
+
+        with open(report_file, "r", encoding="utf-8") as file:
+            audit = json.load(file)
+
+        col1, col2, col3 = st.columns(3)
+
+        col1.metric(
+            "Baseline Time",
+            f"{audit.get('baseline_seconds', 0):.6f} s"
+        )
+
+        col2.metric(
+            "Profiled Time",
+            f"{audit.get('profiled_seconds', 0):.6f} s"
+        )
+
+        col3.metric(
+            "Overhead",
+            f"{audit.get('overhead_percent', 0):.2f}%"
+        )
+
+        if audit.get("overhead_percent", 100) < 2:
+            st.success("Overhead is within the 2% target!")
+        else:
+            st.warning("Overhead is above the 2% target.")
+
+    else:
+        st.info("No audit report found. Click Run Overhead Audit.")
 elif page == "About Project":
 
     st.title("⚡ About TachyonPulse")

@@ -2,9 +2,87 @@
 import cProfile
 import pstats
 import io
+import json
 import csv
 from pathlib import Path
 from datetime import datetime
+
+
+def build_call_hierarchy(stats, program_path):
+
+    program_path = Path(program_path).resolve()
+    project_functions = {}
+
+    for key, values in stats.stats.items():
+
+        filename, line, function_name = key
+        path = Path(filename).resolve()
+
+        if (
+            path == program_path
+            or program_path.parent in path.parents
+        ) and not ({"venv", ".venv", "site-packages"} & set(path.parts)):
+
+            project_functions[key] = values
+
+    root_key = next(
+        (
+            key for key in project_functions
+            if key[0] == str(program_path)
+            and key[2] == "<module>"
+        ),
+        None
+    )
+
+    if root_key is None:
+        return None
+
+    def create_node(key, ancestors):
+
+        filename, line, function_name = key
+        values = project_functions[key]
+
+        primitive_calls, total_calls, total_time, cumulative_time, callers = values
+
+        node = {
+            "name": function_name,
+            "file": Path(filename).name,
+            "line": line,
+            "calls": total_calls,
+            "value": round(total_time, 6),
+            "cumulative_time": round(cumulative_time, 6),
+            "children": []
+        }
+
+        if key in ancestors:
+            return node
+
+        next_ancestors = ancestors | {key}
+
+        child_keys = []
+
+        for child_key, child_values in project_functions.items():
+
+            child_callers = child_values[4]
+
+            if key in child_callers:
+                child_keys.append(child_key)
+
+        child_keys.sort(
+            key=lambda child: project_functions[child][3],
+            reverse=True
+        )
+
+        for child_key in child_keys:
+
+            if child_key not in next_ancestors:
+                node["children"].append(
+                    create_node(child_key, next_ancestors)
+                )
+
+        return node
+
+    return create_node(root_key, set())
 
 
 def profile_functions(program_path):
@@ -42,20 +120,24 @@ def profile_functions(program_path):
 
     stats = pstats.Stats(profiler, stream=output)
 
+    # Build function call hierarchy
+    call_hierarchy = build_call_hierarchy(
+        stats,
+        program_path
+    )
+
     function_results = []
 
     for (filename, line, function_name), values in stats.stats.items():
 
         primitive_calls, total_calls, total_time, cumulative_time, _ = values
 
-        path = Path(filename)
+        path = Path(filename).resolve()
 
-        # Include only project files
         if (
-            not path.is_absolute()
-            or program_path.parent not in path.parents
-            or {"venv", ".venv", "site-packages"} & set(path.parts)
-        ):
+            path != program_path
+            and program_path.parent not in path.parents
+        ) or {"venv", ".venv", "site-packages"} & set(path.parts):
             continue
 
         function_results.append({
@@ -67,7 +149,6 @@ def profile_functions(program_path):
             "Cumulative Time (sec)": round(cumulative_time, 6)
         })
 
-    # Sort by cumulative execution time
     function_results.sort(
         key=lambda item: item["Cumulative Time (sec)"],
         reverse=True
@@ -79,7 +160,8 @@ def profile_functions(program_path):
         "Function Count": len(function_results),
         "Total Execution Time": round(stats.total_tt, 6),
         "Timestamp": start_time.strftime("%Y-%m-%d %H:%M:%S"),
-        "Functions": function_results
+        "Functions": function_results,
+        "Call Hierarchy": call_hierarchy
     }
 
     return report
@@ -87,7 +169,9 @@ def profile_functions(program_path):
 
 def export_function_report(report):
 
-    csv_path = Path(__file__).parent / "function_profile_report.csv"
+    project_folder = Path(__file__).parent
+
+    csv_path = project_folder / "function_profile_report.csv"
 
     functions = report["Functions"]
 
@@ -114,6 +198,17 @@ def export_function_report(report):
 
         writer.writeheader()
         writer.writerows(functions)
+
+    hierarchy_path = project_folder / "function_call_hierarchy.json"
+
+    with open(hierarchy_path, "w", encoding="utf-8") as file:
+        json.dump(
+            report["Call Hierarchy"],
+            file,
+            indent=4
+        )
+
+    print("Call hierarchy saved:", hierarchy_path)
 
     return csv_path
 

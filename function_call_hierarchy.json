@@ -1,0 +1,94 @@
+{
+    "name": "<module>",
+    "file": "sample.py",
+    "line": 1,
+    "calls": 1,
+    "value": 6e-06,
+    "cumulative_time": 0.4959,
+    "children": [
+        {
+            "name": "main",
+            "file": "sample.py",
+            "line": 37,
+            "calls": 1,
+            "value": 0.000652,
+            "cumulative_time": 0.495894,
+            "children": [
+                {
+                    "name": "slow_function",
+                    "file": "sample.py",
+                    "line": 32,
+                    "calls": 2,
+                    "value": 1.1e-05,
+                    "cumulative_time": 0.424608,
+                    "children": [
+                        {
+                            "name": "<built-in method time.sleep>",
+                            "file": "~",
+                            "line": 0,
+                            "calls": 2,
+                            "value": 0.424597,
+                            "cumulative_time": 0.424597,
+                            "children": []
+                        }
+                    ]
+                },
+                {
+                    "name": "calculate_sum",
+                    "file": "sample.py",
+                    "line": 5,
+                    "calls": 1,
+                    "value": 0.04222,
+                    "cumulative_time": 0.04222,
+                    "children": []
+                },
+                {
+                    "name": "process_data",
+                    "file": "sample.py",
+                    "line": 23,
+                    "calls": 1,
+                    "value": 0.008381,
+                    "cumulative_time": 0.014167,
+                    "children": [
+                        {
+                            "name": "<method 'append' of 'list' objects>",
+                            "file": "~",
+                            "line": 0,
+                            "calls": 50000,
+                            "value": 0.005785,
+                            "cumulative_time": 0.005785,
+                            "children": []
+                        },
+                        {
+                            "name": "<built-in method builtins.len>",
+                            "file": "~",
+                            "line": 0,
+                            "calls": 1,
+                            "value": 1e-06,
+                            "cumulative_time": 1e-06,
+                            "children": []
+                        }
+                    ]
+                },
+                {
+                    "name": "<built-in method builtins.print>",
+                    "file": "~",
+                    "line": 0,
+                    "calls": 4,
+                    "value": 0.014153,
+                    "cumulative_time": 0.014153,
+                    "children": []
+                },
+                {
+                    "name": "calculate_product",
+                    "file": "sample.py",
+                    "line": 14,
+                    "calls": 3,
+                    "value": 9.5e-05,
+                    "cumulative_time": 9.5e-05,
+                    "children": []
+                }
+            ]
+        }
+    ]
+}

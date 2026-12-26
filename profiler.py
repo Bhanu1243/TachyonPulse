@@ -1,14 +1,30 @@
-# profiler.py
+
 import time
 from functools import wraps
 
-def profile_function(func):
-    @wraps(func)
-    def wrapper(*args, **kwargs):
-        start = time.perf_counter()
-        try:
-            return func(*args, **kwargs)
-        finally:
-            ms = (time.perf_counter() - start) * 1000
-            print(f"{func.__name__}: {ms:.2f} ms")
-    return wrapper
+
+def profile_function(func=None, *, report=True):
+
+    def decorator(function):
+
+        @wraps(function)
+        def wrapper(*args, **kwargs):
+
+            start = time.perf_counter()
+            result = function(*args, **kwargs)
+            elapsed_ms = (time.perf_counter() - start) * 1000
+
+            if report:
+                print(
+                    f"{function.__name__}: "
+                    f"{elapsed_ms:.2f} ms"
+                )
+
+            return result
+
+        return wrapper
+
+    if func is None:
+        return decorator
+
+    return decorator(func)

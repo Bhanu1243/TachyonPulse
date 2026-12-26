@@ -1,0 +1,9 @@
+[
+    {
+        "function": "blocking_operation",
+        "duration_ms": 200.16,
+        "threshold_ms": 50,
+        "timestamp": "2026-12-26T17:51:26.554596",
+        "status": "BLOCKING DETECTED"
+    }
+]
