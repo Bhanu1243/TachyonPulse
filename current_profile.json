@@ -1,0 +1,280 @@
+{
+    "profile_type": "current",
+    "program": "sample.py",
+    "status": "completed",
+    "created_at": "2026-12-28T10:16:44.961703",
+    "process_metrics": {
+        "execution_time": 0.524,
+        "cpu_time": 0.0,
+        "average_cpu_usage": 0.0,
+        "peak_memory_mb": 4.36
+    },
+    "function_profile": {
+        "function_count": 21,
+        "total_execution_time": 0.48101,
+        "functions": [
+            {
+                "Function Name": "<built-in method builtins.exec>",
+                "File": "~",
+                "Line": 0,
+                "Calls": 1,
+                "Total Time (sec)": 2.3e-05,
+                "Cumulative Time (sec)": 0.480221
+            },
+            {
+                "Function Name": "<module>",
+                "File": "sample.py",
+                "Line": 1,
+                "Calls": 1,
+                "Total Time (sec)": 7e-06,
+                "Cumulative Time (sec)": 0.480198
+            },
+            {
+                "Function Name": "main",
+                "File": "sample.py",
+                "Line": 37,
+                "Calls": 1,
+                "Total Time (sec)": 0.000367,
+                "Cumulative Time (sec)": 0.480191
+            },
+            {
+                "Function Name": "slow_function",
+                "File": "sample.py",
+                "Line": 32,
+                "Calls": 2,
+                "Total Time (sec)": 1.5e-05,
+                "Cumulative Time (sec)": 0.430033
+            },
+            {
+                "Function Name": "<built-in method time.sleep>",
+                "File": "~",
+                "Line": 0,
+                "Calls": 2,
+                "Total Time (sec)": 0.430018,
+                "Cumulative Time (sec)": 0.430018
+            },
+            {
+                "Function Name": "calculate_sum",
+                "File": "sample.py",
+                "Line": 5,
+                "Calls": 1,
+                "Total Time (sec)": 0.035554,
+                "Cumulative Time (sec)": 0.035554
+            },
+            {
+                "Function Name": "process_data",
+                "File": "sample.py",
+                "Line": 23,
+                "Calls": 1,
+                "Total Time (sec)": 0.008024,
+                "Cumulative Time (sec)": 0.013334
+            },
+            {
+                "Function Name": "<method 'append' of 'list' objects>",
+                "File": "~",
+                "Line": 0,
+                "Calls": 50000,
+                "Total Time (sec)": 0.005309,
+                "Cumulative Time (sec)": 0.005309
+            },
+            {
+                "Function Name": "<built-in method builtins.print>",
+                "File": "~",
+                "Line": 0,
+                "Calls": 4,
+                "Total Time (sec)": 0.000822,
+                "Cumulative Time (sec)": 0.000822
+            },
+            {
+                "Function Name": "<built-in method builtins.compile>",
+                "File": "~",
+                "Line": 0,
+                "Calls": 1,
+                "Total Time (sec)": 0.000365,
+                "Cumulative Time (sec)": 0.000365
+            },
+            {
+                "Function Name": "<built-in method _io.open>",
+                "File": "~",
+                "Line": 0,
+                "Calls": 1,
+                "Total Time (sec)": 0.000153,
+                "Cumulative Time (sec)": 0.000282
+            },
+            {
+                "Function Name": "__init__",
+                "File": "<frozen codecs>",
+                "Line": 312,
+                "Calls": 1,
+                "Total Time (sec)": 0.000128,
+                "Cumulative Time (sec)": 0.000129
+            },
+            {
+                "Function Name": "calculate_product",
+                "File": "sample.py",
+                "Line": 14,
+                "Calls": 3,
+                "Total Time (sec)": 8.1e-05,
+                "Cumulative Time (sec)": 8.1e-05
+            },
+            {
+                "Function Name": "<method 'read' of '_io.TextIOWrapper' objects>",
+                "File": "~",
+                "Line": 0,
+                "Calls": 1,
+                "Total Time (sec)": 7e-05,
+                "Cumulative Time (sec)": 7.9e-05
+            },
+            {
+                "Function Name": "<method 'disable' of '_lsprof.Profiler' objects>",
+                "File": "~",
+                "Line": 0,
+                "Calls": 1,
+                "Total Time (sec)": 3.3e-05,
+                "Cumulative Time (sec)": 3.3e-05
+            },
+            {
+                "Function Name": "<method '__exit__' of '_io._IOBase' objects>",
+                "File": "~",
+                "Line": 0,
+                "Calls": 1,
+                "Total Time (sec)": 2.8e-05,
+                "Cumulative Time (sec)": 2.8e-05
+            },
+            {
+                "Function Name": "decode",
+                "File": "<frozen codecs>",
+                "Line": 322,
+                "Calls": 1,
+                "Total Time (sec)": 6e-06,
+                "Cumulative Time (sec)": 9e-06
+            },
+            {
+                "Function Name": "<built-in method _codecs.utf_8_decode>",
+                "File": "~",
+                "Line": 0,
+                "Calls": 1,
+                "Total Time (sec)": 3e-06,
+                "Cumulative Time (sec)": 3e-06
+            },
+            {
+                "Function Name": "<method '__enter__' of '_io._IOBase' objects>",
+                "File": "~",
+                "Line": 0,
+                "Calls": 1,
+                "Total Time (sec)": 2e-06,
+                "Cumulative Time (sec)": 2e-06
+            },
+            {
+                "Function Name": "__init__",
+                "File": "<frozen codecs>",
+                "Line": 263,
+                "Calls": 1,
+                "Total Time (sec)": 1e-06,
+                "Cumulative Time (sec)": 1e-06
+            },
+            {
+                "Function Name": "<built-in method builtins.len>",
+                "File": "~",
+                "Line": 0,
+                "Calls": 1,
+                "Total Time (sec)": 1e-06,
+                "Cumulative Time (sec)": 1e-06
+            }
+        ],
+        "call_hierarchy": {
+            "name": "<module>",
+            "file": "sample.py",
+            "line": 1,
+            "calls": 1,
+            "value": 7e-06,
+            "cumulative_time": 0.480198,
+            "children": [
+                {
+                    "name": "main",
+                    "file": "sample.py",
+                    "line": 37,
+                    "calls": 1,
+                    "value": 0.000367,
+                    "cumulative_time": 0.480191,
+                    "children": [
+                        {
+                            "name": "slow_function",
+                            "file": "sample.py",
+                            "line": 32,
+                            "calls": 2,
+                            "value": 1.5e-05,
+                            "cumulative_time": 0.430033,
+                            "children": [
+                                {
+                                    "name": "<built-in method time.sleep>",
+                                    "file": "~",
+                                    "line": 0,
+                                    "calls": 2,
+                                    "value": 0.430018,
+                                    "cumulative_time": 0.430018,
+                                    "children": []
+                                }
+                            ]
+                        },
+                        {
+                            "name": "calculate_sum",
+                            "file": "sample.py",
+                            "line": 5,
+                            "calls": 1,
+                            "value": 0.035554,
+                            "cumulative_time": 0.035554,
+                            "children": []
+                        },
+                        {
+                            "name": "process_data",
+                            "file": "sample.py",
+                            "line": 23,
+                            "calls": 1,
+                            "value": 0.008024,
+                            "cumulative_time": 0.013334,
+                            "children": [
+                                {
+                                    "name": "<method 'append' of 'list' objects>",
+                                    "file": "~",
+                                    "line": 0,
+                                    "calls": 50000,
+                                    "value": 0.005309,
+                                    "cumulative_time": 0.005309,
+                                    "children": []
+                                },
+                                {
+                                    "name": "<built-in method builtins.len>",
+                                    "file": "~",
+                                    "line": 0,
+                                    "calls": 1,
+                                    "value": 1e-06,
+                                    "cumulative_time": 1e-06,
+                                    "children": []
+                                }
+                            ]
+                        },
+                        {
+                            "name": "<built-in method builtins.print>",
+                            "file": "~",
+                            "line": 0,
+                            "calls": 4,
+                            "value": 0.000822,
+                            "cumulative_time": 0.000822,
+                            "children": []
+                        },
+                        {
+                            "name": "calculate_product",
+                            "file": "sample.py",
+                            "line": 14,
+                            "calls": 3,
+                            "value": 8.1e-05,
+                            "cumulative_time": 8.1e-05,
+                            "children": []
+                        }
+                    ]
+                }
+            ]
+        }
+    }
+}

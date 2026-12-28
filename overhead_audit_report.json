@@ -1,8 +1,8 @@
 {
     "profiler": "TachyonPulse profile_function",
-    "baseline_seconds": 0.040067799971438944,
-    "profiled_seconds": 0.040159499971196055,
-    "overhead_percent": 0.2288620783334161,
+    "baseline_seconds": 0.04690930002834648,
+    "profiled_seconds": 0.04633525002282113,
+    "overhead_percent": -1.223744556364009,
     "target_percent": 2,
     "status": "within_target"
 }

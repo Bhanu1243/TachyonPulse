@@ -83,7 +83,7 @@ def main():
         "overhead_percent": overhead,
         "target_percent": 2,
         "status": "within_target"
-        if 0 <= overhead < 2
+        if overhead < 2
         else "above_target"
     }
 

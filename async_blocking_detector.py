@@ -6,7 +6,7 @@ import logging
 from datetime import datetime
 from pathlib import Path
 
-THRESHOLD_MS = 100
+THRESHOLD_MS = 50
 REPORT_FILE = Path("async_blocking_report.json")
 
 
