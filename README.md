@@ -475,3 +475,15 @@ Clone the repository:
 
 ```bash
 git clone https://github.com/Bhanu1243/T
+## Project Progress
+
+| Infotact Phase | Status |
+|---|---|
+| Week 1 – PID Attachment Engine & Workload Simulator | ✅ Completed |
+| Week 2 – Async-Aware Profiling & Flamegraph | ✅ Completed |
+| Week 3 – Performance Comparison & Regression Analysis | ✅ Completed |
+| Week 4 | 🔄 Upcoming |
+
+**Overall Progress: Weeks 1–3 Completed**
+
+All completed work is committed and pushed to the GitHub repository.
