@@ -1,8 +1,7 @@
-
 import React from "react";
 import Flamegraph from "./Flamegraph";
+import DifferentialFlamegraph from "./DifferentialFlamegraph";
 import "./App.css";
-
 function App() {
   return (
     <div className="app">
@@ -14,6 +13,7 @@ function App() {
 
       <main>
         <Flamegraph />
+        <DifferentialFlamegraph />
       </main>
 
       <footer>

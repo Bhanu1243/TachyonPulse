@@ -317,7 +317,7 @@ TachyonPulse – Python Performance Monitoring \& Profiling Tool
 
 ---
 
-## Week 1 � External Process Profiling
+## Week 1 � External Process Profiling
 
 ### Completed Features
 
@@ -353,3 +353,125 @@ Core PID attachment, live stack sampling, workload testing, and SVG flamegraph g
 
 Note: The generated flamegraph is from sampling_target.py, not sample.py.
 
+# ⚡ TachyonPulse
+### Zero-Overhead Production Async & Thread Profiler
+
+TachyonPulse is a Python performance monitoring and profiling tool designed to monitor system resources, Python processes, threads, asynchronous execution, and application performance.
+
+## 🚀 Project Overview
+
+TachyonPulse helps developers identify performance bottlenecks through process monitoring, async profiling, stack sampling, flamegraph visualization, and baseline-versus-current performance analysis.
+
+## 🛠️ Technologies Used
+
+- Python 3.15.2
+- FastAPI
+- Uvicorn
+- Streamlit
+- React
+- JavaScript
+- D3.js
+- Pandas
+- psutil
+- py-spy
+- HTML / CSS
+- Git and GitHub
+
+## ✨ Implemented Features
+
+### 1. System Monitoring
+- CPU usage monitoring
+- Total and available memory
+- Memory usage percentage
+- Performance history charts
+- Automatic dashboard refresh
+
+### 2. Process Monitoring
+- Process ID and name
+- CPU usage
+- Memory consumption
+- Thread count
+- Process status
+
+### 3. Thread Monitoring
+- Python thread information
+- Thread IDs and names
+- Thread alive status
+- Daemon thread information
+
+### 4. External Process Profiling
+- PID attachment engine
+- Python process detection
+- External process monitoring
+- py-spy stack sampling
+- SVG flamegraph generation
+
+### 5. Async Profiling
+- Async-aware stack walking
+- Async task stack reporting
+- Event-loop blocking detection
+- Runtime blocking detection
+- External process blocking detection
+- Function-level blocking detection
+
+### 6. Flamegraph Visualization
+- React frontend
+- D3.js visualization
+- Function call hierarchy
+- Differential flamegraph
+- Baseline and current profile comparison
+
+### 7. Performance Analysis
+- Baseline profiler
+- Current profiler
+- Performance comparison
+- Function-level comparison
+- Performance regression analysis
+- Significant regression and improvement detection
+
+### 8. Report Validation
+- Baseline profile validation
+- Current profile validation
+- Performance comparison validation
+- Differential flamegraph validation
+- Regression analysis validation
+- Automated JSON report validation
+
+## 📂 Project Structure
+
+```text
+TachyonPulse/
+├── dashboard.py
+├── main.py
+├── monitor.py
+├── process_monitor.py
+├── thread_monitor.py
+├── baseline_profiler.py
+├── current_profiler.py
+├── performance_comparison.py
+├── differential_flamegraph.py
+├── regression_analyzer.py
+├── report_validator.py
+├── execution_profiler.py
+├── async_profiler.py
+├── function_profiler.py
+├── pid_attach.py
+├── sample.py
+├── baseline_profile.json
+├── current_profile.json
+├── performance_comparison.json
+├── differential_flamegraph_data.json
+├── regression_analysis.json
+├── frontend/
+├── requirements.txt
+└── README.md
+```
+
+*This is a representative structure; additional existing project files are not listed.*
+
+## ▶️ Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/Bhanu1243/T

@@ -1,0 +1,94 @@
+{
+    "report_type": "performance_regression_analysis",
+    "program": "sample.py",
+    "created_at": "2026-12-30T19:29:26.443355",
+    "thresholds": {
+        "regression_percent": 5.0,
+        "minimum_function_difference_seconds": 0.001
+    },
+    "process_analysis": {
+        "status": "improved",
+        "execution_time": {
+            "baseline": 0.571,
+            "current": 0.524,
+            "difference": -0.047,
+            "percentage_change": -8.23
+        },
+        "peak_memory": {
+            "baseline": 4.36,
+            "current": 4.36,
+            "difference": 0.0,
+            "percentage_change": 0.0
+        },
+        "memory_status": "stable"
+    },
+    "function_analysis": {
+        "total_functions": 21,
+        "significant_regressions": 7,
+        "significant_improvements": 1,
+        "top_regressions": [
+            {
+                "name": "main",
+                "file": "sample.py",
+                "line": 37,
+                "baseline_time": 0.442522,
+                "current_time": 0.480191,
+                "difference": 0.037669,
+                "percentage_change": 8.51,
+                "baseline_calls": 1,
+                "current_calls": 1,
+                "status": "slower"
+            },
+            {
+                "name": "<module>",
+                "file": "sample.py",
+                "line": 1,
+                "baseline_time": 0.442534,
+                "current_time": 0.480198,
+                "difference": 0.037664,
+                "percentage_change": 8.51,
+                "baseline_calls": 1,
+                "current_calls": 1,
+                "status": "slower"
+            },
+            {
+                "name": "<built-in method builtins.exec>",
+                "file": "~",
+                "line": 0,
+                "baseline_time": 0.449017,
+                "current_time": 0.480221,
+                "difference": 0.031204,
+                "percentage_change": 6.95,
+                "baseline_calls": 1,
+                "current_calls": 1,
+                "status": "slower"
+            },
+            {
+                "name": "slow_function",
+                "file": "sample.py",
+                "line": 32,
+                "baseline_time": 0.400715,
+                "current_time": 0.430033,
+                "difference": 0.029318,
+                "percentage_change": 7.32,
+                "baseline_calls": 2,
+                "current_calls": 2,
+                "status": "slower"
+            },
+            {
+                "name": "<built-in method time.sleep>",
+                "file": "~",
+                "line": 0,
+                "baseline_time": 0.400702,
+                "current_time": 0.430018,
+                "difference": 0.029316,
+                "percentage_change": 7.32,
+                "baseline_calls": 2,
+                "current_calls": 2,
+                "status": "slower"
+            }
+        ]
+    },
+    "interpretation": "Process-level performance improved.",
+    "note": "Function cumulative times can include child execution time. Function-level regressions are diagnostic indicators and should not be added together or treated as overall runtime."
+}

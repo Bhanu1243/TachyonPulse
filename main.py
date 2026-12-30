@@ -122,3 +122,19 @@ def flamegraph_hierarchy():
         hierarchy = json.load(file)
 
     return hierarchy
+# Differential Flamegraph API
+@app.get("/differential-flamegraph")
+def differential_flamegraph():
+
+    report_path = Path(__file__).parent / "differential_flamegraph_data.json"
+
+    if not report_path.exists():
+        return {
+            "status": "error",
+            "message": "Differential report not found. Run differential_flamegraph.py first."
+        }
+
+    with open(report_path, "r", encoding="utf-8") as file:
+        report = json.load(file)
+
+    return report
