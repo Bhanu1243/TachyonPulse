@@ -1,366 +1,12 @@
 
-
-\# ⚡ TachyonPulse
-
-\### Zero-Overhead Production Async \& Thread Profiler
-
-
-
-TachyonPulse is a Python performance monitoring and profiling project designed to monitor system resources, Python processes, threads, and application performance.
-
-
-
-\## 🚀 Project Overview
-
-
-
-TachyonPulse provides a dashboard to visualize CPU usage, memory consumption, process information, and thread activity.
-
-
-
-\## 🛠️ Technologies Used
-
-
-
-\- Python 3.15.2
-
-\- FastAPI
-
-\- Streamlit
-
-\- Pandas
-
-\- Uvicorn
-
-\- psutil
-
-\- HTML / CSS
-
-
-
-\## 📂 Project Structure
-
-
-
-```text
-
-TachyonPulse/
-
-│
-
-├── app/
-
-│   └── simulator.py
-
-│
-
-├── dashboard.py
-
-├── monitor.py
-
-├── process\_monitor.py
-
-├── thread\_monitor.py
-
-├── profiler.py
-
-├── async\_profiler.py
-
-├── main.py
-
-├── requirements.txt
-
-└── README.md
-
-```
-
-
-
-\## ✨ Implemented Features
-
-
-
-\### 1. System Monitoring
-
-\- CPU usage monitoring
-
-\- Total system memory
-
-\- Used memory
-
-\- Available memory
-
-\- Memory usage percentage
-
-
-
-\### 2. Process Monitoring
-
-\- Process ID
-
-\- Process name
-
-\- CPU usage
-
-\- Memory consumption
-
-\- Thread count
-
-\- Process status
-
-
-
-\### 3. Thread Monitoring
-
-\- Total Python threads
-
-\- Thread names
-
-\- Thread IDs
-
-\- Thread alive status
-
-\- Daemon thread information
-
-
-
-\### 4. Streamlit Dashboard
-
-\- Professional dark-themed interface
-
-\- Automatic metric refresh
-
-\- CPU usage indicators
-
-\- Memory usage indicators
-
-\- Live CPU performance chart
-
-\- Memory usage history chart
-
-\- Process information cards
-
-\- Thread monitoring table
-
-\- System information display
-
-
-
-\## 📊 Dashboard
-
-
-
-The Streamlit dashboard provides a visual interface for monitoring system and Python process performance.
-
-
-
-\## ▶️ Installation
-
-
-
-Clone the repository:
-
-
-
-```bash
-
-git clone YOUR\_GITHUB\_REPOSITORY\_URL
-
-cd TachyonPulse
-
-```
-
-
-
-Create a virtual environment:
-
-
-
-```bash
-
-python -m venv venv
-
-```
-
-
-
-Activate it on Windows:
-
-
-
-```powershell
-
-.\\venv\\Scripts\\Activate.ps1
-
-```
-
-
-
-Install dependencies:
-
-
-
-```bash
-
-pip install -r requirements.txt
-
-```
-
-
-
-\## ▶️ Run the Application
-
-
-
-Start the FastAPI server:
-
-
-
-```bash
-
-uvicorn main:app --reload
-
-```
-
-
-
-Start the Streamlit dashboard in another terminal:
-
-
-
-```bash
-
-streamlit run dashboard.py
-
-```
-
-
-
-Dashboard URL:
-
-
-
-http://localhost:8501
-
-
-
-FastAPI URL:
-
-
-
-http://127.0.0.1:8000
-
-
-
-API Documentation:
-
-
-
-http://127.0.0.1:8000/docs
-
-
-
-\## 📈 Current Development Status
-
-
-
-\- \[x] FastAPI application setup
-
-\- \[x] System monitoring
-
-\- \[x] Process monitoring
-
-\- \[x] Thread monitoring
-
-\- \[x] Streamlit dashboard
-
-\- \[x] CPU and memory indicators
-
-\- \[x] Performance history charts
-
-\- \[x] Automatic dashboard refresh
-
-\- \[ ] Advanced async profiling
-
-\- \[ ] Advanced thread performance analysis
-
-\- \[ ] Flame graph visualization
-
-\- \[ ] Production optimization
-
-
-
-\## 🎯 Project Goal
-
-
-
-To develop a Python performance monitoring and profiling tool that helps developers understand application resource consumption, asynchronous execution, and thread activity.
-
-
-
-\## 👨‍💻 Developer
-
-
-
-Bhanu Prakash
-
-
-
-\## 📌 Project Name
-
-
-
-TachyonPulse – Python Performance Monitoring \& Profiling Tool
-
-
-
-
----
-
-## Week 1 � External Process Profiling
-
-### Completed Features
-
-1. PID Attachment Engine
-   - Detects running Python processes.
-   - Validates process IDs.
-   - Monitors CPU, memory, and thread information.
-
-2. Raw Stack Trace Collection
-   - Integrated py-spy 0.4.4.
-   - Collected live stack traces from an external Python process.
-   - Saved stack output in stacks.txt.
-
-3. Target Workload Simulator
-   - Created CPU-intensive calculation workloads.
-   - Tested data-processing and blocking functions.
-   - Successfully executed sample.py.
-
-4. Flamegraph Generation
-   - Profiled the running sampling_target.py process.
-   - Collected 3,367 samples.
-   - Generated sampling_target_profile.svg.
-
-### Technologies Used
-- Python 3.15.2
-- py-spy
-- psutil
-- Streamlit
-- PowerShell
-
-### Week 1 Status
-Core PID attachment, live stack sampling, workload testing, and SVG flamegraph generation verified.
-
-Note: The generated flamegraph is from sampling_target.py, not sample.py.
-
 # ⚡ TachyonPulse
 ### Zero-Overhead Production Async & Thread Profiler
 
-TachyonPulse is a Python performance monitoring and profiling tool designed to monitor system resources, Python processes, threads, asynchronous execution, and application performance.
+TachyonPulse is a Python-based performance monitoring and profiling tool designed to monitor system resources, Python processes, threads, asynchronous execution, and application performance.
 
 ## 🚀 Project Overview
 
-TachyonPulse helps developers identify performance bottlenecks through process monitoring, async profiling, stack sampling, flamegraph visualization, and baseline-versus-current performance analysis.
+TachyonPulse helps developers identify performance bottlenecks through real-time monitoring, process profiling, async-aware stack analysis, flamegraph visualization, and baseline-versus-current performance comparison.
 
 ## 🛠️ Technologies Used
 
@@ -381,109 +27,253 @@ TachyonPulse helps developers identify performance bottlenecks through process m
 
 ### 1. System Monitoring
 - CPU usage monitoring
-- Total and available memory
+- Total, used, and available memory
 - Memory usage percentage
-- Performance history charts
+- CPU and memory performance graphs
+- Performance history
 - Automatic dashboard refresh
 
 ### 2. Process Monitoring
-- Process ID and name
+- Process ID and process name
 - CPU usage
 - Memory consumption
 - Thread count
 - Process status
+- External Python process monitoring
 
 ### 3. Thread Monitoring
 - Python thread information
 - Thread IDs and names
 - Thread alive status
 - Daemon thread information
+- Thread history graphs
 
-### 4. External Process Profiling
+### 4. Async Task Monitoring
+- Async task monitoring
+- Async execution history
+- Task execution-time charts
+- Completed and pending task tracking
+- Failed task tracking
+
+### 5. Execution Profiling
+- Python program execution profiling
+- Execution time measurement
+- CPU usage calculation
+- Peak memory monitoring
+- Program output and error tracking
+- Execution history
+- CSV report export
+
+### 6. Function Profiling
+- Function-level profiling
+- Function call counting
+- Self-time measurement
+- Slowest function identification
+- Top functions by execution time
+- Function performance charts
+
+### 7. External Process Profiling
 - PID attachment engine
-- Python process detection
-- External process monitoring
+- Running Python process detection
 - py-spy stack sampling
-- SVG flamegraph generation
+- Collapsed stack generation
+- External process flamegraph generation
+- Interactive HTML flamegraph report
 
-### 5. Async Profiling
-- Async-aware stack walking
-- Async task stack reporting
-- Event-loop blocking detection
+### 8. Async and Blocking Detection
+- Async blocking-call detection
 - Runtime blocking detection
-- External process blocking detection
+- Event-loop blocker detection
 - Function-level blocking detection
+- Blocking duration measurement
+- Detection history and reports
 
-### 6. Flamegraph Visualization
+### 9. Flamegraph Visualization
 - React frontend
 - D3.js visualization
 - Function call hierarchy
 - Differential flamegraph
 - Baseline and current profile comparison
 
-### 7. Performance Analysis
+### 10. Performance Analysis
 - Baseline profiler
 - Current profiler
 - Performance comparison
 - Function-level comparison
-- Performance regression analysis
-- Significant regression and improvement detection
+- Regression analysis
+- Performance improvement and regression identification
+- JSON report validation
 
-### 8. Report Validation
-- Baseline profile validation
-- Current profile validation
-- Performance comparison validation
-- Differential flamegraph validation
-- Regression analysis validation
-- Automated JSON report validation
+### 11. Overhead Audit
+- Baseline execution-time measurement
+- Profiled execution-time measurement
+- Profiler overhead calculation
+- Validation against the 2% overhead target
 
 ## 📂 Project Structure
 
 ```text
 TachyonPulse/
+├── app/
+├── frontend/
 ├── dashboard.py
 ├── main.py
 ├── monitor.py
 ├── process_monitor.py
 ├── thread_monitor.py
+├── async_profiler.py
+├── execution_profiler.py
+├── function_profiler.py
+├── pid_attach.py
 ├── baseline_profiler.py
 ├── current_profiler.py
 ├── performance_comparison.py
 ├── differential_flamegraph.py
 ├── regression_analyzer.py
 ├── report_validator.py
-├── execution_profiler.py
-├── async_profiler.py
-├── function_profiler.py
-├── pid_attach.py
 ├── sample.py
-├── baseline_profile.json
-├── current_profile.json
-├── performance_comparison.json
-├── differential_flamegraph_data.json
-├── regression_analysis.json
-├── frontend/
 ├── requirements.txt
 └── README.md
 ```
 
-*This is a representative structure; additional existing project files are not listed.*
+*Representative structure. Additional project files and generated reports are not listed.*
 
 ## ▶️ Installation
 
 Clone the repository:
 
 ```bash
-git clone https://github.com/Bhanu1243/T
-## Project Progress
+git clone https://github.com/Bhanu1243/TachyonPulse.git
+cd TachyonPulse
+```
 
-| Infotact Phase | Status |
+Create a virtual environment:
+
+```bash
+python -m venv venv
+```
+
+Activate it on Windows:
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+## ▶️ Run the Application
+
+Start FastAPI:
+
+```bash
+uvicorn main:app --reload
+```
+
+Start Streamlit in another terminal:
+
+```bash
+streamlit run dashboard.py
+```
+
+Start the React frontend from its directory:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+### Application URLs
+
+- Streamlit Dashboard: http://localhost:8501
+- FastAPI: http://127.0.0.1:8000
+- API Documentation: http://127.0.0.1:8000/docs
+- React Frontend: http://localhost:5173
+
+## 📊 Infotact Project Progress
+
+### Week 1 – PID Attachment Engine and Workload Simulator
+- PID attachment and Python process detection
+- Process CPU, memory, and thread monitoring
+- py-spy integration
+- External process stack sampling
+- Target workload simulation
+- SVG flamegraph generation
+
+**Status: Completed**
+
+### Week 2 – Async-Aware Stack Walking and Flamegraph
+- Async-aware stack reporting
+- Async task stack collection
+- React and D3.js flamegraph interface
+- Blocking-call detection
+- Runtime blocking detection
+- Profiling overhead audit
+
+**Status: Completed**
+
+### Week 3 – Performance Comparison and Regression Analysis
+- Baseline profiler
+- Current profiler
+- Performance comparison
+- Function-level performance analysis
+- Differential flamegraph data
+- Regression analysis
+- JSON report validation
+
+**Status: Completed**
+
+### Week 4 – Final Integration and Dashboard Testing
+
+- Reviewed all 14 Streamlit dashboard pages
+- Verified system metrics and process monitoring
+- Verified thread monitoring
+- Checked async task monitoring and task history
+- Tested execution profiling with sample.py
+- Tested function profiling
+- Verified external process stack sampling
+- Generated interactive HTML flamegraph
+- Verified async blocking detection
+- Verified runtime blocking detection
+- Verified event-loop blocker detection
+- Verified function-level blocking detection
+- Checked profiler overhead against the 2% target
+- Reviewed the About Project page
+
+### Week 4 Test Results
+
+| Test | Result |
 |---|---|
-| Week 1 – PID Attachment Engine & Workload Simulator | ✅ Completed |
-| Week 2 – Async-Aware Profiling & Flamegraph | ✅ Completed |
-| Week 3 – Performance Comparison & Regression Analysis | ✅ Completed |
-| Week 4 | 🔄 Upcoming |
+| Dashboard pages reviewed | 14 / 14 |
+| External process samples | 15,000 |
+| Flamegraph generation | Successful |
+| Async task history | Verified |
+| Function profiling | 97 functions detected |
+| Function calls | 50,813 |
+| Function-level blocking events | 1 |
+| Runtime blocking duration | 204.23 ms |
+| Event-loop blocking events | 1 |
+| Overhead audit | -1.22% |
+| Overhead target | Below 2% |
 
-**Overall Progress: Weeks 1–3 Completed**
+*The -1.22% overhead is the measured result from the recorded run. Repeated measurements are recommended to assess timing variation.*
 
-All completed work is committed and pushed to the GitHub repository.
+**Week 4 dashboard review: Completed**
+
+*Final integration, documentation, and GitHub synchronization are being finalized.*
+
+## 🎯 Project Goal
+
+To develop a Python performance monitoring and profiling tool that helps developers understand application resource consumption, asynchronous execution, thread activity, and performance bottlenecks.
+
+## 👨‍💻 Developer
+
+Bhanu Prakash
+
+## 📌 Project Name
+
+TachyonPulse – Zero-Overhead Production Async & Thread Profiler
