@@ -28,6 +28,9 @@ from async_monitor import (
 
 from execution_profiler import profile_program
 from function_page import render_function_profiler
+from html_report import build_html_report
+import psutil
+from hung_process_snapshot import collect_snapshot
 
 # ==========================================
 # PAGE CONFIGURATION
@@ -118,6 +121,7 @@ page = st.sidebar.radio(
         "Overview",
         "System Metrics",
         "Process Monitor",
+        "Hung Process Snapshot",
         "Thread Monitor",
         "Async Task Monitor",
         "Execution Profiler",
@@ -128,6 +132,8 @@ page = st.sidebar.radio(
         "Event-Loop Blocker Detector",
         "Overhead Audit",
         "Function-Level Blocking Detector",
+        "HTML Performance Report",
+        "Report Search & Filter",
         "About Project"
     ]
 )
@@ -412,7 +418,7 @@ if page == "Overview":
             data=csv_data,
             file_name="tachyonpulse_performance.csv",
             mime="text/csv",
-            use_container_width=True
+            width="stretch"
         )
 
     else:
@@ -584,7 +590,7 @@ elif page == "Async Task Monitor":
 
     if st.button(
         "▶ Run New Async Tasks",
-        use_container_width=True
+        width="stretch"
     ):
         try:
             with st.spinner("Executing asynchronous tasks..."):
@@ -670,11 +676,11 @@ elif page == "Async Task Monitor":
 
         st.markdown("---")
         st.subheader("📋 Complete Task History")
-        st.dataframe(df, use_container_width=True)
+        st.dataframe(df, width="stretch")
 
         if st.button(
             "🗑 Clear Task History",
-            use_container_width=True
+            width="stretch"
         ):
             clear_async_history()
             st.success("Task history cleared!")
@@ -748,7 +754,7 @@ elif page == "Execution Profiler":
 
         if st.button(
             "▶ Run Execution Profiler",
-            use_container_width=True
+            width="stretch"
         ):
 
             try:
@@ -887,7 +893,7 @@ elif page == "Execution Profiler":
 
                 st.dataframe(
                     history_df,
-                    use_container_width=True
+                    width="stretch"
                 )
 
                 # EXECUTION TIME GRAPH
@@ -934,7 +940,7 @@ elif page == "Execution Profiler":
                     data=history_df.to_csv(index=False),
                     file_name="tachyonpulse_execution_history.csv",
                     mime="text/csv",
-                    use_container_width=True
+                    width="stretch"
                 )
 
             else:
@@ -1022,7 +1028,7 @@ elif page == "Async Blocking Detector":
                 )
 
                 df = pd.DataFrame(findings)
-                st.dataframe(df, use_container_width=True)
+                st.dataframe(df, width="stretch")
 
             else:
                 st.success("No known blocking calls found!")
@@ -1172,13 +1178,13 @@ elif page == "Runtime Blocking Detector":
                 st.line_chart(
                     chart_data,
                     y="duration_ms",
-                    use_container_width=True
+                    width="stretch"
                 )
 
         st.markdown("### Previous Detection Records")
         st.dataframe(
             df.iloc[::-1],
-            use_container_width=True,
+            width="stretch",
             hide_index=True
         )
 
@@ -1239,7 +1245,7 @@ elif page == "Event-Loop Blocker Detector":
             with col2:
                 st.metric("Detection Threshold", "50 ms")
 
-            st.dataframe(df, use_container_width=True)
+            st.dataframe(df, width="stretch")
 
             st.download_button(
                 "Download Detection Report",
@@ -1266,7 +1272,7 @@ elif page == "Function-Level Blocking Detector":
         / "async_blocking_report.json"
     )
 
-    if st.button("Refresh Blocking Analysis", use_container_width=True):
+    if st.button("Refresh Blocking Analysis", width="stretch"):
 
         if report_file.exists():
 
@@ -1312,7 +1318,7 @@ elif page == "Function-Level Blocking Detector":
 
                     st.dataframe(
                         df,
-                        use_container_width=True,
+                        width="stretch",
                         hide_index=True
                     )
 
@@ -1396,6 +1402,441 @@ elif page == "Overhead Audit":
 
     else:
         st.info("No audit report found. Click Run Overhead Audit.")
+
+elif page == "Hung Process Snapshot":
+
+    st.title("?? Hung Process Snapshot")
+    st.caption("Process diagnostics, heartbeat alerts and Python stack capture.")
+
+    st.write(
+        "Enter a running Python process PID and its heartbeat file. "
+        "You can check heartbeat health or capture a diagnostic snapshot."
+    )
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        pid_text = st.text_input(
+            "Target Process PID",
+            placeholder="Enter numeric PID"
+        )
+
+    with col2:
+        heartbeat_text = st.text_input(
+            "Heartbeat File",
+            value="test_heartbeat.txt"
+        )
+
+    timeout_seconds = st.number_input(
+        "Heartbeat timeout (seconds)",
+        min_value=1.0,
+        value=10.0,
+        step=1.0
+    )
+
+    check_col, capture_col = st.columns(2)
+
+    with check_col:
+        check_clicked = st.button(
+            "Check Heartbeat",
+            width="stretch"
+        )
+
+    with capture_col:
+        capture_clicked = st.button(
+            "Capture Snapshot Now",
+            width="stretch"
+        )
+
+    if check_clicked or capture_clicked:
+
+        try:
+            pid = int(pid_text.strip())
+
+            if pid <= 0:
+                raise ValueError("PID must be positive.")
+
+            target = psutil.Process(pid)
+
+            if not target.is_running():
+                st.error("Target process is not running.")
+
+            elif check_clicked:
+
+                heartbeat_path = Path(heartbeat_text.strip())
+
+                if not heartbeat_path.is_absolute():
+                    heartbeat_path = (
+                        Path(__file__).resolve().parent / heartbeat_path
+                    )
+
+                if not heartbeat_path.exists():
+                    st.warning(
+                        f"Heartbeat file not found: {heartbeat_path}"
+                    )
+
+                else:
+                    heartbeat_age = (
+                        time.time() - heartbeat_path.stat().st_mtime
+                    )
+
+                    st.metric(
+                        "Heartbeat Age",
+                        f"{heartbeat_age:.2f} seconds"
+                    )
+
+                    alert_key = (
+                        f"hps_alert_active_{pid}_"
+                        f"{heartbeat_path.resolve()}"
+                    )
+
+                    if heartbeat_age > timeout_seconds:
+
+                        st.error("HUNG ALERT: Heartbeat is stale.")
+
+                        if not st.session_state.get(alert_key, False):
+
+                            with st.spinner("Capturing process snapshot..."):
+                                result = collect_snapshot(pid)
+
+                            st.session_state[alert_key] = True
+
+                            st.success(
+                                "Diagnostic snapshot saved successfully."
+                            )
+
+                        else:
+                            st.info(
+                                "Snapshot already captured for this "
+                                "stale-heartbeat event. Waiting for recovery."
+                            )
+
+                    else:
+                        st.session_state[alert_key] = False
+                        st.success("Heartbeat is healthy.")
+
+            elif capture_clicked:
+
+                with st.spinner("Capturing process snapshot..."):
+                    result = collect_snapshot(pid)
+
+                st.success("Manual snapshot captured successfully.")
+
+        except ValueError as error:
+            st.error(f"Invalid PID: {error}")
+
+        except psutil.NoSuchProcess:
+            st.error("The requested process does not exist.")
+
+        except psutil.AccessDenied:
+            st.error("Access denied while inspecting the process.")
+
+        except Exception as error:
+            st.error(f"Snapshot operation failed: {error}")
+
+    st.divider()
+    st.subheader("Snapshot History")
+
+    try:
+        history_pid = int(pid_text.strip())
+
+        snapshot_dir = Path(__file__).resolve().parent / "snapshots"
+
+        history_files = sorted(
+            snapshot_dir.glob(f"snapshot_{history_pid}_*.json"),
+            key=lambda item: item.stat().st_mtime,
+            reverse=True
+        )
+
+        if history_files:
+
+            selected_file = st.selectbox(
+                "Select a saved snapshot",
+                history_files,
+                format_func=lambda item: item.name,
+                key=f"hps_history_{history_pid}"
+            )
+
+            report = json.loads(
+                selected_file.read_text(encoding="utf-8")
+            )
+
+            process_data = report.get("process", {})
+
+            st.subheader("Process Information")
+
+            metric1, metric2, metric3 = st.columns(3)
+
+            metric1.metric(
+                "Process Status",
+                str(process_data.get("status", "Unknown"))
+            )
+
+            metric2.metric(
+                "Memory",
+                f"{process_data.get('memory_mb', 0):.2f} MB"
+            )
+
+            metric3.metric(
+                "CPU Usage",
+                f"{process_data.get('cpu_percent', 0):.2f}%"
+            )
+
+            st.write(
+                "Thread Count:",
+                process_data.get("thread_count", 0)
+            )
+
+            st.subheader("Python Stack Capture")
+
+            stack_capture = report.get("stack_capture", {})
+
+            st.write(
+                "Capture Status:",
+                stack_capture.get("status", "Unknown")
+            )
+
+            stack_dump = report.get("stack_dump", "")
+
+            if stack_dump:
+                st.code(stack_dump, language="text")
+            else:
+                st.info("No Python stack trace is available.")
+
+            st.subheader("Thread Diagnostics")
+
+            threads = report.get("threads", [])
+
+            if threads:
+                st.dataframe(
+                    pd.DataFrame(threads),
+                    width="stretch"
+                )
+            else:
+                st.info("No thread information available.")
+
+            errors = report.get("errors", [])
+
+            if errors:
+                st.warning("Snapshot reported errors:")
+                for error in errors:
+                    st.write(f"- {error}")
+
+            st.download_button(
+                "Download Snapshot JSON",
+                data=selected_file.read_bytes(),
+                file_name=selected_file.name,
+                mime="application/json",
+                key=f"hps_download_{selected_file.name}"
+            )
+
+        else:
+            st.info("No snapshots found for this PID yet.")
+
+    except ValueError:
+        st.info("Enter a valid PID to view its snapshot history.")
+
+    except Exception as error:
+        st.error(f"Could not load snapshot history: {error}")
+
+
+
+
+elif page == "HTML Performance Report":
+
+    st.title("?? HTML Performance Report")
+    st.write("Generate a downloadable performance report.")
+
+    if st.button("Generate HTML Performance Report"):
+
+        try:
+            with st.spinner("Generating report..."):
+                report_html, report_path = build_html_report()
+
+            st.session_state["tp_html_report_content"] = report_html
+            st.session_state["tp_html_report_name"] = report_path.name
+
+            st.success("HTML report generated successfully.")
+            st.caption(f"Saved: {report_path}")
+
+        except Exception as error:
+            st.error(f"Report generation failed: {error}")
+
+    saved_html = st.session_state.get("tp_html_report_content")
+    saved_name = st.session_state.get("tp_html_report_name")
+
+    if saved_html and saved_name:
+
+        st.download_button(
+            "Download HTML Performance Report",
+            data=saved_html,
+            file_name=saved_name,
+            mime="text/html",
+            key="tp_download_html_report"
+        )
+
+        st.subheader("Report Preview")
+
+        st.iframe(
+            saved_html,
+            width="stretch",
+            height=900,
+            alt="TachyonPulse performance report preview"
+        )
+
+    else:
+        st.info("Click Generate HTML Performance Report to begin.")
+
+
+
+elif page == "Report Search & Filter":
+
+    st.title("?? Report Search & Filter")
+    st.write(
+        "Search saved TachyonPulse performance reports, "
+        "diagnostics and snapshot history."
+    )
+
+    search_query = st.text_input(
+        "Search reports",
+        placeholder="Example: execution_time, captured, overhead"
+    )
+
+    file_type = st.selectbox(
+        "File Type",
+        ["All", ".json", ".csv", ".html", ".txt", ".log"]
+    )
+
+    max_results = st.slider(
+        "Maximum results",
+        min_value=5,
+        max_value=100,
+        value=25
+    )
+
+    base_dir = Path(__file__).resolve().parent
+
+    search_files = []
+
+    for pattern in ("*.json", "*.csv", "*.html", "*.txt", "*.log"):
+        search_files.extend(base_dir.glob(pattern))
+
+    for folder in ("reports", "snapshots"):
+        directory = base_dir / folder
+
+        if directory.exists():
+            search_files.extend(
+                path for path in directory.rglob("*")
+                if path.is_file()
+            )
+
+    search_files = sorted(
+        set(search_files),
+        key=lambda path: path.stat().st_mtime,
+        reverse=True
+    )
+
+    if file_type != "All":
+        search_files = [
+            path for path in search_files
+            if path.suffix.lower() == file_type
+        ]
+
+    st.caption(f"Available files: {len(search_files)}")
+
+    if not search_query.strip():
+
+        st.info("Enter a keyword to search report contents.")
+
+        recent_files = search_files[:max_results]
+
+        if recent_files:
+            st.dataframe(
+                [
+                    {
+                        "File": path.name,
+                        "Type": path.suffix,
+                        "Size (KB)": round(path.stat().st_size / 1024, 2),
+                        "Modified": datetime.fromtimestamp(
+                            path.stat().st_mtime
+                        ).strftime("%d-%m-%Y %H:%M:%S")
+                    }
+                    for path in recent_files
+                ],
+                width="stretch"
+            )
+
+    else:
+
+        query = search_query.strip().casefold()
+        matches = []
+        skipped = 0
+
+        for path in search_files:
+
+            try:
+                if path.stat().st_size > 2 * 1024 * 1024:
+                    skipped += 1
+                    continue
+
+                content = path.read_text(
+                    encoding="utf-8",
+                    errors="replace"
+                )
+
+                content_lower = content.casefold()
+
+                if query in path.name.casefold():
+                    index = content_lower.find(query)
+                    snippet = (
+                        content[max(0, index - 200):index + 600]
+                        if index >= 0 else content[:800]
+                    )
+
+                    matches.append((path, snippet))
+
+                elif query in content_lower:
+                    index = content_lower.find(query)
+
+                    snippet = content[
+                        max(0, index - 200):index + 600
+                    ]
+
+                    matches.append((path, snippet))
+
+                if len(matches) >= max_results:
+                    break
+
+            except (OSError, PermissionError) as error:
+                skipped += 1
+
+        st.subheader(f"Search Results: {len(matches)}")
+
+        if skipped:
+            st.caption(
+                f"{skipped} files were skipped because they were "
+                "large or could not be read."
+            )
+
+        if not matches:
+            st.warning("No matching reports found.")
+
+        for index, (path, snippet) in enumerate(matches):
+
+            with st.expander(path.name):
+
+                st.caption(str(path.relative_to(base_dir)))
+
+                st.code(snippet, language="text")
+
+                st.download_button(
+                    "Download File",
+                    data=path.read_bytes(),
+                    file_name=path.name,
+                    mime="application/octet-stream",
+                    key=f"report_search_download_{index}_{path.name}"
+                )
+
 elif page == "About Project":
 
     st.title("⚡ About TachyonPulse")

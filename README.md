@@ -277,3 +277,32 @@ Bhanu Prakash
 ## 📌 Project Name
 
 TachyonPulse – Zero-Overhead Production Async & Thread Profiler
+
+## Week 4 - Final Diagnostics and Reporting
+
+### Implemented Features
+- Hung Process Snapshot Engine.
+- Process and thread diagnostic snapshots using psutil.
+- Python stack trace capture using py-spy 0.4.4.
+- Python 3.15.2 stack capture verification.
+- Heartbeat-based hung-process detection.
+- Duplicate alert suppression for stale heartbeat events.
+- Hung Process Snapshot dashboard integration.
+- HTML Performance Report generation and download.
+- Report Search and Filter for JSON, CSV, HTML, TXT and log files.
+- Event-Loop Blocker detection with a configurable 50 ms threshold.
+- Dashboard HTML preview using Streamlit iframe.
+
+### Validation Results
+- Python source compilation successful.
+- 54 JSON files validated with zero invalid files.
+- Hung-process snapshot and stack capture tested.
+- HTML report generation tested.
+- Report search and JSON download tested.
+- Event-loop blocking detection tested.
+- Dashboard integration tested.
+
+### Week 4 Outcome
+Completed the major diagnostic, reporting and search features
+for the TachyonPulse performance monitoring dashboard.
+

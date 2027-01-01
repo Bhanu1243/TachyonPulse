@@ -1,9 +1,16 @@
 [
     {
         "function": "blocking_operation",
-        "duration_ms": 200.16,
+        "duration_ms": 203.99,
         "threshold_ms": 50,
-        "timestamp": "2026-12-26T17:51:26.554596",
+        "timestamp": "2027-01-01T20:03:48.754940",
+        "status": "BLOCKING DETECTED"
+    },
+    {
+        "function": "Event Loop Delay",
+        "duration_ms": 211.09,
+        "threshold_ms": 50,
+        "timestamp": "2027-01-01T20:03:48.755822",
         "status": "BLOCKING DETECTED"
     }
 ]
