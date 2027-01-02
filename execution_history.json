@@ -47,5 +47,18 @@
         "Errors": "",
         "Return Code": 0,
         "Timestamp": "2026-12-28T10:16:44.441705"
+    },
+    {
+        "Program": "sample.py",
+        "PID": 12748,
+        "Status": "Completed",
+        "Execution Time": 0.609,
+        "CPU Time": 0.016,
+        "Average CPU Usage": 2.81,
+        "Peak Memory (MB)": 4.36,
+        "Output": "Starting Python Program...\nSum: 499999500000\nProcessed items: 50000\nProgram Completed!\n",
+        "Errors": "",
+        "Return Code": 0,
+        "Timestamp": "2026-12-31T18:09:03.413246"
     }
 ]

@@ -1,7 +1,7 @@
 {
     "report_type": "differential_flamegraph",
     "program": "sample.py",
-    "created_at": "2026-12-29T23:40:33.686566",
+    "created_at": "2026-12-31T18:44:53.289885",
     "summary": {
         "total_functions": 21,
         "faster": 4,
@@ -240,18 +240,6 @@
             "status": "faster"
         },
         {
-            "name": "<built-in method builtins.len>",
-            "file": "~",
-            "line": 0,
-            "baseline_time": 1e-06,
-            "current_time": 1e-06,
-            "difference": 0.0,
-            "percentage_change": 0.0,
-            "baseline_calls": 1,
-            "current_calls": 1,
-            "status": "unchanged"
-        },
-        {
             "name": "calculate_product",
             "file": "sample.py",
             "line": 14,
@@ -261,6 +249,18 @@
             "percentage_change": 0.0,
             "baseline_calls": 3,
             "current_calls": 3,
+            "status": "unchanged"
+        },
+        {
+            "name": "<built-in method builtins.len>",
+            "file": "~",
+            "line": 0,
+            "baseline_time": 1e-06,
+            "current_time": 1e-06,
+            "difference": 0.0,
+            "percentage_change": 0.0,
+            "baseline_calls": 1,
+            "current_calls": 1,
             "status": "unchanged"
         }
     ]
